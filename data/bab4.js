@@ -101,7 +101,18 @@ window.CHAPTERS.push({
           source: "Tambahan",
           problem: "Carilah ekspansi Taylor dari $f(x) = x^3 - 2x + 1$ di sekitar $a = 2$.",
           solution: `
-            <p>$f(2)=5, f'(2)=10, f''(2)=12, f'''(2)=6 \\implies f(x) = 5 + 10(x-2) + 6(x-2)^2 + (x-2)^3$.</p>
+            <p><strong>Langkah 1 — Hitung turunan dan evaluasi di $a = 2$:</strong></p>
+            $$\\begin{aligned}
+            f(x) &= x^3 - 2x + 1 &\\implies f(2) &= 8 - 4 + 1 = 5 \\\\
+            f'(x) &= 3x^2 - 2 &\\implies f'(2) &= 12 - 2 = 10 \\\\
+            f''(x) &= 6x &\\implies f''(2) &= 12 \\\\
+            f'''(x) &= 6 &\\implies f'''(2) &= 6
+            \\end{aligned}$$
+            <p><strong>Langkah 2 — Susun ekspansi Taylor di sekitar $a = 2$:</strong></p>
+            $$\\begin{aligned}
+            f(x) &= 5 + 10(x - 2) + \\frac{12}{2!}(x - 2)^2 + \\frac{6}{3!}(x - 2)^3 \\\\
+            &= \\mathbf{5 + 10(x - 2) + 6(x - 2)^2 + (x - 2)^3}
+            \\end{aligned}$$
           `
         }
       ]
@@ -181,7 +192,14 @@ print("sin(pi/4) eksak:", np.sin(np.pi/4), "| 4 suku:", taylor_sin(np.pi/4, 4))`
           source: "Tambahan",
           problem: "Tentukan 4 suku pertama tak nol dari deret Maclaurin $f(x) = \\cos(2x)$.",
           solution: `
-            <p>Substitusi $z = 2x$ ke $\\cos z$: $\\cos(2x) = 1 - 2x^2 + \\frac{2}{3}x^4 - \\frac{4}{45}x^6 + \\cdots$.</p>
+            <p><strong>Langkah 1 — Mulai dari deret baku $\\cos(z)$:</strong></p>
+            $$\\cos(z) = 1 - \\frac{z^2}{2!} + \\frac{z^4}{4!} - \\frac{z^6}{6!} + \\cdots$$
+            <p><strong>Langkah 2 — Substitusikan $z = 2x$ dan sederhanakan:</strong></p>
+            $$\\begin{aligned}
+            \\cos(2x) &= 1 - \\frac{(2x)^2}{2} + \\frac{(2x)^4}{24} - \\frac{(2x)^6}{720} + \\cdots \\\\[4pt]
+            &= 1 - \\frac{4x^2}{2} + \\frac{16x^4}{24} - \\frac{64x^6}{720} + \\cdots \\\\[4pt]
+            &= \\mathbf{1 - 2x^2 + \\frac{2}{3}x^4 - \\frac{4}{45}x^6 + \\cdots}
+            \\end{aligned}$$
           `
         }
       ]
@@ -267,7 +285,12 @@ print("Aktual err:", abs(approx - np.exp(2)), "| Bound:", (3**2 * 2**10)/math.fa
           source: "Tambahan",
           problem: "Estimasikan batas atas error jika menghampiri $\\sin(0.5)$ dengan $f_3(x) = x - \\frac{x^3}{3!}$.",
           solution: `
-            <p>Dengan $M = 1$: $|E_3(0.5)| \\le \\frac{0.5^4}{4!} = \\mathbf{0.002604}$ (atau lebih ketat lagi karena suku $x^4$ nol: $\\frac{0.5^5}{5!} = \\mathbf{0.0002604}$).</p>
+            <p><strong>Langkah 1 — Tentukan $M$:</strong><br/>
+            Turunan ke-4 dari $\\sin(x)$ adalah $\\sin(z)$, sehingga $|f^{(4)}(z)| = |\\sin(z)| \\le 1 \\implies M = 1$.</p>
+            <p><strong>Langkah 2 — Hitung batas atas error untuk $n = 3$:</strong></p>
+            $$|E_3(0.5)| \\le \\frac{1 \\cdot |0.5 - 0|^4}{4!} = \\frac{0.0625}{24} = \\mathbf{0.002604}$$
+            <p><em>Catatan:</em> Karena koefisien $x^4$ pada deret sinus bernilai $0$, polinomial ini juga setara dengan $n = 4$, memberi batas lebih ketat:</p>
+            $$|E_4(0.5)| \\le \\frac{1 \\cdot (0.5)^5}{5!} = \\frac{0.03125}{120} = \\mathbf{0.0002604}$$
           `
         }
       ]

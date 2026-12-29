@@ -100,7 +100,15 @@ print("y(1.5) =", f_lin(1.5))`
           source: "Tambahan",
           problem: "Diketahui data $(t=2, T=24^\\circ\\text{C})$, $(t=5, T=30^\\circ\\text{C})$, $(t=9, T=26^\\circ\\text{C})$. Estimasi $T(6.5)$.",
           solution: `
-            <p>Interval $[5, 9]$: $\\hat{T}(6.5) = 30 + \\frac{26 - 30}{9 - 5}(6.5 - 5) = 30 - 1.5 = \\mathbf{28.5^\\circ\\text{C}}$.</p>
+            <p><strong>Langkah 1 — Tentukan interval kurung:</strong><br/>
+            Karena $t = 6.5$ berada di antara $t_1 = 5$ ($T_1 = 30$) dan $t_2 = 9$ ($T_2 = 26$), gunakan pasangan $(5, 30)$ dan $(9, 26)$.</p>
+            <p><strong>Langkah 2 — Substitusi ke rumus Linear Interpolation:</strong></p>
+            $$\\begin{aligned}
+            \\hat{T}(6.5) &= T_1 + \\frac{(T_2 - T_1)(6.5 - t_1)}{t_2 - t_1} \\\\[4pt]
+            &= 30 + \\frac{(26 - 30)(6.5 - 5)}{9 - 5} \\\\[4pt]
+            &= 30 + \\frac{(-4)(1.5)}{4} \\\\[4pt]
+            &= 30 - 1.5 = \\mathbf{28.5^\\circ\\text{C}}
+            \\end{aligned}$$
           `
         }
       ]
@@ -240,8 +248,20 @@ def newton_divided_diff(x, y):
           source: "Tambahan",
           problem: "Susun polinomial Newton yang melewati $(0, 1)$, $(1, 3)$, dan $(3, 13)$, lalu hitung $f(2)$.",
           solution: `
-            <p>$a_0 = 1$; $f[1,0] = (3-1)/1 = 2$; $f[3,1] = (13-3)/2 = 5$; $a_2 = (5-2)/(3-0) = 1$.<br/>
-            $f(x) = 1 + 2x + x(x-1) = x^2 + x + 1 \\implies f(2) = \\mathbf{7}$.</p>
+            <p><strong>Langkah 1 — Hitung koefisien Divided Differences:</strong></p>
+            $$\\begin{aligned}
+            a_0 &= y_0 = 1 \\\\[4pt]
+            f[x_1, x_0] &= \\frac{3 - 1}{1 - 0} = 2 \\implies a_1 = 2 \\\\[4pt]
+            f[x_2, x_1] &= \\frac{13 - 3}{3 - 1} = 5 \\\\[4pt]
+            a_2 = f[x_2, x_1, x_0] &= \\frac{5 - 2}{3 - 0} = 1
+            \\end{aligned}$$
+            <p><strong>Langkah 2 — Susun polinomial Newton:</strong></p>
+            $$\\begin{aligned}
+            f(x) &= 1 + 2(x - 0) + 1(x - 0)(x - 1) \\\\
+            &= 1 + 2x + x^2 - x = x^2 + x + 1
+            \\end{aligned}$$
+            <p><strong>Langkah 3 — Evaluasi di $x = 2$:</strong></p>
+            $$f(2) = 2^2 + 2 + 1 = \\mathbf{7}$$
           `
         }
       ]
@@ -353,7 +373,18 @@ print("y(1.5) =", round(float(cs(1.5)), 4))`
           source: "Tambahan",
           problem: "Untuk $x = [0, 1, 2]$, $y = [0, 2, 0]$, tentukan $k_1$ dan $y(0.5)$.",
           solution: `
-            <p>$4k_1 = 6(0 - 4 + 0) = -24 \\implies k_1 = -6$. Lalu $y(0.5) = -1[(0.5)^3 - 0.5] + 2(0.5) = 0.375 + 1 = \\mathbf{1.375}$.</p>
+            <p><strong>Langkah 1 — Syarat natural spline &amp; cari $k_1$ ($h = 1$):</strong></p>
+            $$\\begin{aligned}
+            k_0 &= 0, \\quad k_2 = 0 \\\\
+            k_0 + 4k_1 + k_2 &= \\frac{6}{1^2}(y_0 - 2y_1 + y_2) \\\\
+            4k_1 &= 6[0 - 2(2) + 0] = -24 \\implies k_1 = \\mathbf{-6}
+            \\end{aligned}$$
+            <p><strong>Langkah 2 — Evaluasi $y(0.5)$ pada segmen $[x_0, x_1] = [0, 1]$:</strong></p>
+            $$\\begin{aligned}
+            y(0.5) &= 0 + \\frac{-6}{6}\\left[(0.5 - 0)^3 - (0.5 - 0)\\right] - \\left[0 - 2(0.5 - 0)\\right] \\\\
+            &= -1(0.125 - 0.5) + 1 \\\\
+            &= 0.375 + 1 = \\mathbf{1.375}
+            \\end{aligned}$$
           `
         }
       ]
@@ -489,8 +520,23 @@ def linreg(x, y):
           source: "Slide",
           problem: "Gunakan regresi linear untuk data $x = [-1.0, -0.5, 0, 0.5, 1.0]$, $y = [-1.00, -0.55, 0.00, 0.45, 1.00]$ dan tentukan $\\sigma$.",
           solution: `
-            <p>$\\bar{x} = 0$, $\\bar{y} = -0.02$. $b = 2.50 / 2.50 = 1.00$, $a = -0.02 \\implies f(x) = -0.02 + x$.<br/>
-            $S = 0.0030 \\implies \\sigma = \\sqrt{0.0030 / 3} = \\mathbf{0.03162}$.</p>
+            <p><strong>Langkah 1 — Hitung rata-rata ($N = 5$):</strong></p>
+            $$\\begin{aligned}
+            \\bar{x} &= \\frac{-1.0 - 0.5 + 0 + 0.5 + 1.0}{5} = 0 \\\\[4pt]
+            \\bar{y} &= \\frac{-1.00 - 0.55 + 0 + 0.45 + 1.00}{5} = -0.02
+            \\end{aligned}$$
+            <p><strong>Langkah 2 — Hitung slope $b$ dan intercept $a$:</strong></p>
+            $$\\begin{aligned}
+            b &= \\frac{(-1)(-1) + (-0.55)(-0.5) + 0 + (0.45)(0.5) + (1)(1)}{(-1)^2 + (-0.5)^2 + 0 + (0.5)^2 + 1^2} = \\frac{2.50}{2.50} = \\mathbf{1.00} \\\\[4pt]
+            a &= \\bar{y} - \\bar{x}b = -0.02 - 0 = \\mathbf{-0.02}
+            \\end{aligned}$$
+            <p>Garis regresi: <strong>$f(x) = -0.02 + x$</strong>.</p>
+            <p><strong>Langkah 3 — Hitung residual &amp; standar deviasi:</strong></p>
+            <ul class="step-list">
+              <li>Residual $y_i - f(x_i)$: $[0.02,\\; -0.03,\\; 0.02,\\; -0.03,\\; 0.02]$</li>
+              <li>$S = 0.02^2 + (-0.03)^2 + 0.02^2 + (-0.03)^2 + 0.02^2 = 0.0030$</li>
+              <li>$\\sigma = \\sqrt{\\frac{0.0030}{5 - 2}} = \\sqrt{0.0010} = \\mathbf{0.03162}$</li>
+            </ul>
           `
         }
       ]

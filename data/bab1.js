@@ -311,9 +311,22 @@ print("Prod:", format(a*b, 'b'), "=", a*b)`
           source: "Tambahan",
           problem: "1. Ubah $(101.011)_2$ ke desimal.<br/>2. Ubah $0.004582$ ke <em>Normalized Floating Point</em> desimal.<br/>3. Ubah $13.75_{10}$ ke <em>Normalized Binary Floating Point</em>.",
           solution: `
-            <p><strong>1.</strong> $(101.011)_2 = 4 + 0 + 1 + 0 + 0.25 + 0.125 = \\mathbf{5.375_{10}}$.</p>
-            <p><strong>2.</strong> $0.004582 = \\mathbf{+4.582 \\times 10^{-3}}$.</p>
-            <p><strong>3.</strong> $13 = 1101_2$ dan $0.75 = 0.5 + 0.25 = 0.11_2 \\implies 13.75_{10} = (1101.11)_2 = \\mathbf{+1.10111 \\times 2^{+3}}$.</p>
+            <p><strong>1. Konversi $(101.011)_2$ ke desimal:</strong></p>
+            $$\\begin{aligned}
+            (101.011)_2 &= 1\\cdot 2^2 + 0\\cdot 2^1 + 1\\cdot 2^0 + 0\\cdot 2^{-1} + 1\\cdot 2^{-2} + 1\\cdot 2^{-3} \\\\
+            &= 4 + 0 + 1 + 0 + 0.25 + 0.125 \\\\
+            &= \\mathbf{5.375_{10}}
+            \\end{aligned}$$
+            <p><strong>2. Normalized Floating Point desimal dari $0.004582$:</strong><br/>
+            Geser koma ke kanan sebanyak 3 langkah agar tepat 1 digit tak nol di depan koma:</p>
+            $$0.004582 = \\mathbf{+4.582 \\times 10^{-3}}$$
+            <p><strong>3. Konversi $13.75_{10}$ ke Normalized Binary Floating Point:</strong></p>
+            <ul class="step-list">
+              <li>Bagian bulat: $13 = 8 + 4 + 1 = (1101)_2$</li>
+              <li>Bagian pecahan: $0.75 = 0.5 + 0.25 = (0.11)_2$</li>
+              <li>Gabungan: $(1101.11)_2$</li>
+              <li>Normalisasi (geser titik biner 3 langkah ke kiri): $\\mathbf{+1.10111 \\times 2^{+3}}$</li>
+            </ul>
           `
         }
       ]

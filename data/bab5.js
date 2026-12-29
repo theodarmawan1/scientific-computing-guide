@@ -118,7 +118,28 @@ def bisection(f, a, b, tol=1e-4):
           source: "Slide",
           problem: "Carilah akar real positif terkecil dari $x^3 - 3.23x^2 - 5.54x + 9.84 = 0$ dengan Bisection.",
           solution: `
-            <p>$f(1) = 2.07 > 0$ dan $f(2) = -6.16 < 0 \\implies$ bracket di $(1, 2)$. Iterasi berturut-turut: $1.5 \\to 1.25 \\to 1.125 \\to 1.1875 \\to 1.21875 \\to 1.234375 \\to \\dots \\to \\mathbf{1.2300}$.</p>
+            <p><strong>Langkah 1 — Cari interval kurung positif terkecil:</strong></p>
+            $$\\begin{aligned}
+            f(0) &= 9.84 > 0 \\\\
+            f(1) &= 1 - 3.23 - 5.54 + 9.84 = +2.07 > 0 \\\\
+            f(2) &= 8 - 12.92 - 11.08 + 9.84 = -6.16 < 0
+            \\end{aligned}$$
+            <p>Karena tanda berubah di antara $1$ dan $2$, akar positif terkecil ada di interval $(1, 2)$.</p>
+            <p><strong>Langkah 2 — Tabel iterasi Bisection:</strong></p>
+            <div class="table-wrap">
+              <table class="notion-table">
+                <thead><tr><th>Iter</th><th>$a$</th><th>$b$</th><th>$m = (a+b)/2$</th><th>$f(m)$</th><th>Interval Baru</th></tr></thead>
+                <tbody>
+                  <tr><td>1</td><td>$1.0000$</td><td>$2.0000$</td><td>$1.5000$</td><td>$-2.3625$</td><td>$(1.0000,\\; 1.5000)$</td></tr>
+                  <tr><td>2</td><td>$1.0000$</td><td>$1.5000$</td><td>$1.2500$</td><td>$-0.1786$</td><td>$(1.0000,\\; 1.2500)$</td></tr>
+                  <tr><td>3</td><td>$1.0000$</td><td>$1.2500$</td><td>$1.1250$</td><td>$+0.9432$</td><td>$(1.1250,\\; 1.2500)$</td></tr>
+                  <tr><td>4</td><td>$1.1250$</td><td>$1.2500$</td><td>$1.1875$</td><td>$+0.3812$</td><td>$(1.1875,\\; 1.2500)$</td></tr>
+                  <tr><td>5</td><td>$1.1875$</td><td>$1.2500$</td><td>$1.2188$</td><td>$+0.1008$</td><td>$(1.2188,\\; 1.2500)$</td></tr>
+                  <tr><td>6</td><td>$1.2188$</td><td>$1.2500$</td><td>$1.2344$</td><td>$-0.0390$</td><td>$(1.2188,\\; 1.2344)$</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p>Dilanjutkan sampai $|b - a| < 10^{-4}$ menghasilkan akar eksak: <strong>$x = 1.2300$</strong>.</p>
           `
         }
       ]
@@ -222,7 +243,20 @@ print(fsolve(f, [2, 80]))`
           source: "Slide",
           problem: "Tentukan akar ganda $x^3 - 1.2x^2 - 8.19x + 13.23 = 0$ dekat $x = 2$ hingga 4 desimal.",
           solution: `
-            <p>$f'(x) = 3x^2 - 2.4x - 8.19$. Mulai dari $x_0 = 2$: $2.0505 \\to 2.0754 \\to 2.0877 \\to 2.0939 \\to \\dots \\to \\mathbf{2.1000}$. Karena akar ganda, $f'(2.1)=0$ sehingga konvergensi melambat jadi linear.</p>
+            <p><strong>Langkah 1 — Hitung turunan $f'(x)$:</strong></p>
+            $$\\begin{aligned}
+            f(x) &= x^3 - 1.2x^2 - 8.19x + 13.23 \\\\
+            f'(x) &= 3x^2 - 2.4x - 8.19
+            \\end{aligned}$$
+            <p><strong>Langkah 2 — Iterasi Newton-Raphson mulai dari $x_0 = 2$:</strong></p>
+            $$\\begin{aligned}
+            x_1 &= 2 - \\frac{f(2)}{f'(2)} = 2 - \\frac{0.05}{-0.99} = 2.0505 \\\\[4pt]
+            x_2 &= 2.0505 - \\frac{0.0124}{-0.4979} = 2.0754 \\\\[4pt]
+            x_3 &= 2.0877 \\\\
+            x_4 &= 2.0939 \\\\
+            x_5 &= 2.0969 \\;\\cdots \\to \\mathbf{2.1000}
+            \\end{aligned}$$
+            <p><em>Catatan:</em> Karena $x = 2.1$ adalah akar ganda ($f(x) = (x-2.1)^2(x+3)$), maka $f'(2.1) = 0$ juga sehingga konvergensi melambat menjadi linear (error berkurang separuh tiap iterasi).</p>
           `
         }
       ]

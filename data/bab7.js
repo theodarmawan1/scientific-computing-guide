@@ -111,7 +111,18 @@ def comp_simp13(f, a, b, n):
           source: "Slide",
           problem: "Gunakan <em>recursive trapezoidal rule</em> untuk $\\int_0^{\\pi/4} \\ln(1 + \\tan x)\\,dx$ dan jelaskan hasilnya.",
           solution: `
-            <p>$I_1 = \\frac{\\pi/4}{2}(0 + \\ln 2) = 0.272198$; $I_2 = \\frac{I_1}{2} + \\frac{\\pi}{8}\\ln(1+\\tan\\frac{\\pi}{8}) = 0.272198$. Karena simetri fungsi, bahkan 1 panel sudah tepat eksak $\\frac{\\pi}{8}\\ln 2$!</p>
+            <p><strong>Langkah 1 — 1 panel ($I_1$, $h = \\pi/4$):</strong></p>
+            $$\\begin{aligned}
+            f(0) &= \\ln(1 + 0) = 0 \\\\
+            f(\\pi/4) &= \\ln(1 + 1) = \\ln 2 = 0.693147 \\\\
+            I_1 &= \\frac{\\pi/4}{2}(0 + \\ln 2) = \\frac{\\pi}{8}\\ln 2 = \\mathbf{0.272198}
+            \\end{aligned}$$
+            <p><strong>Langkah 2 — 2 panel secara rekursif ($I_2$, $h = \\pi/8$):</strong></p>
+            $$\\begin{aligned}
+            I_2 &= \\frac{I_1}{2} + \\frac{\\pi}{8}\\ln\\left(1 + \\tan\\frac{\\pi}{8}\\right) \\\\
+            &= 0.136099 + 0.136099 = \\mathbf{0.272198}
+            \\end{aligned}$$
+            <p><strong>Penjelasan hasil:</strong> Karena identitas simetri $\\ln(1+\\tan x) + \\ln(1+\\tan(\\frac{\\pi}{4}-x)) = \\ln 2$, kurva simetris terhadap titik tengahnya sehingga bahkan <strong>1 panel saja sudah memberikan nilai eksak</strong> $\\frac{\\pi}{8}\\ln 2$!</p>
           `
         },
         {
@@ -120,7 +131,12 @@ def comp_simp13(f, a, b, n):
           source: "Slide",
           problem: "Evaluasi $\\int_{-1}^{1} \\cos(2\\cos^{-1} x)\\,dx$ dengan Simpson 1/3 memakai 2, 4, dan 6 panel.",
           solution: `
-            <p>Karena $\\cos(2\\cos^{-1}x) = 2x^2 - 1$ (derajat 2) dan Simpson 1/3 eksak sampai derajat 3, maka 2, 4, maupun 6 panel semuanya memberi hasil eksak <strong>$-2/3 = -0.666667$</strong>.</p>
+            <p><strong>Langkah 1 — Sederhanakan integran dengan identitas trigonometri:</strong><br/>
+            Misalkan $\\theta = \\cos^{-1}x$ (sehingga $\\cos\\theta = x$). Ingat $\\cos(2\\theta) = 2\\cos^2\\theta - 1$, maka:</p>
+            $$\\cos(2\\cos^{-1}x) = 2x^2 - 1$$
+            <p><strong>Langkah 2 — Evaluasi dengan Simpson 1/3 (2, 4, dan 6 panel):</strong><br/>
+            Karena $2x^2 - 1$ adalah polinomial berderajat 2, sedangkan Simpson's 1/3 rule <strong>eksak untuk semua polinomial hingga derajat 3</strong>, maka untuk 2 panel, 4 panel, maupun 6 panel semuanya langsung menghasilkan nilai eksak yang sama:</p>
+            $$I = \\int_{-1}^{1} (2x^2 - 1)\\,dx = \\left[\\frac{2}{3}x^3 - x\\right]_{-1}^{1} = -\\frac{2}{3} = \\mathbf{-0.666667}$$
           `
         }
       ]
@@ -245,7 +261,19 @@ def romberg(f, a, b, n=4):
           source: "Slide",
           problem: "Evaluasi $\\int_0^2 (x^5 + 3x^3 - 2)\\,dx$ dengan Integrasi Romberg.",
           solution: `
-            <p>$R_{1,1}=52, R_{2,1}=28, R_{3,1}=21.0625 \\implies R_{2,2}=20, R_{3,2}=18.75 \\implies R_{3,3} = \\frac{16(18.75)-20}{15} = \\mathbf{18.6667}$ ($56/3$, eksak!).</p>
+            <p><strong>Langkah 1 — Kolom 1 (Recursive Trapezoidal):</strong></p>
+            $$\\begin{aligned}
+            R_{1,1} &= \\frac{2}{2}[f(0) + f(2)] = 1(-2 + 54) = 52 \\\\[4pt]
+            R_{2,1} &= \\frac{52}{2} + 1 \\cdot f(1) = 26 + 2 = 28 \\\\[4pt]
+            R_{3,1} &= \\frac{28}{2} + 0.5[f(0.5) + f(1.5)] = 14 + 0.5(-1.59375 + 15.71875) = 21.0625
+            \\end{aligned}$$
+            <p><strong>Langkah 2 — Kolom 2 ($\\frac{4R_{i,1} - R_{i-1,1}}{3}$):</strong></p>
+            $$\\begin{aligned}
+            R_{2,2} &= \\frac{4(28) - 52}{3} = 20 \\\\[4pt]
+            R_{3,2} &= \\frac{4(21.0625) - 28}{3} = 18.75
+            \\end{aligned}$$
+            <p><strong>Langkah 3 — Kolom 3 ($\\frac{16R_{3,2} - R_{2,2}}{15}$):</strong></p>
+            $$R_{3,3} = \\frac{16(18.75) - 20}{15} = \\frac{280}{15} = \\mathbf{18.6667} \\quad \\left(\\frac{56}{3}, \\text{ tepat eksak!}\\right)$$
           `
         }
       ]
@@ -354,7 +382,20 @@ def gauss_legendre(f, a, b, num_nodes):
           source: "Slide",
           problem: "Evaluasi $\\int_1^\\pi \\frac{\\ln x}{x^2 - 2x + 2}\\,dx$ dengan Gauss-Legendre 2 titik dan 4 titik.",
           solution: `
-            <p>2 titik: $\\mathbf{0.60643}$; 4 titik: $\\mathbf{0.58505}$ (eksak $\\approx 0.58494$).</p>
+            <p><strong>Langkah 1 — Transformasi interval $[1, \\pi]$ ke $[-1, 1]$:</strong></p>
+            $$\\begin{aligned}
+            \\frac{b + a}{2} &= \\frac{\\pi + 1}{2} = 2.070796 \\\\[4pt]
+            \\frac{b - a}{2} &= \\frac{\\pi - 1}{2} = 1.070796 \\\\[4pt]
+            x_i &= 2.070796 + 1.070796\\,\\xi_i
+            \\end{aligned}$$
+            <p><strong>Langkah 2 — (a) Dua titik ($n = 1$, $\\xi = \\pm 0.577350$, $A = 1$):</strong></p>
+            $$\\begin{aligned}
+            x_0 &= 1.45257 \\implies f(x_0) = 0.30985 \\\\
+            x_1 &= 2.68902 \\implies f(x_1) = 0.25648 \\\\
+            I_2 &= 1.070796(0.30985 + 0.25648) = \\mathbf{0.60643}
+            \\end{aligned}$$
+            <p><strong>Langkah 3 — (b) Empat titik ($n = 3$, $\\xi = \\pm 0.339981, \\pm 0.861136$):</strong></p>
+            $$I_4 = 1.070796 \\sum_{i=0}^{3} A_i f(x_i) = \\mathbf{0.58505} \\quad (\\text{nilai eksak } \\approx 0.58494)$$
           `
         },
         {
@@ -363,7 +404,14 @@ def gauss_legendre(f, a, b, num_nodes):
           source: "Slide",
           problem: "Evaluasi $\\int_0^\\infty (1 - x^2)^3 e^{-x}\\,dx$ dengan Gauss-Laguerre.",
           solution: `
-            <p>Karena $(1-x^2)^3$ berderajat 6, dengan 4 titik ($2(3)+1=7 \\ge 6$) hasilnya tepat eksak: $0! - 3(2!) + 3(4!) - 6! = \\mathbf{-653}$.</p>
+            <p><strong>Langkah 1 — Cek jumlah titik yang dibutuhkan:</strong><br/>
+            Fungsi $f(x) = (1 - x^2)^3$ adalah polinomial berderajat $m = 6$. Karena Gauss-Laguerre eksak hingga derajat $2n + 1$, pilih $2n + 1 \\ge 6 \\implies n = 3$ (<strong>4 titik</strong>).</p>
+            <p><strong>Langkah 2 — Verifikasi analitik menggunakan sifat $\\int_0^\\infty x^k e^{-x}\\,dx = k!$:</strong></p>
+            $$\\begin{aligned}
+            (1 - x^2)^3 &= 1 - 3x^2 + 3x^4 - x^6 \\\\
+            I &= 0! - 3(2!) + 3(4!) - 6! \\\\
+            &= 1 - 6 + 72 - 720 = \\mathbf{-653}
+            \\end{aligned}$$
           `
         }
       ]

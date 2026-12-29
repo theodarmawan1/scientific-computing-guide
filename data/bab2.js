@@ -353,11 +353,22 @@ def doolittle_lu(A):
           source: "Slide",
           problem: "Gunakan Eliminasi Gauss-Jordan untuk menyelesaikan $\\mathbf{Ax} = \\mathbf{b}$:<br/>$$\\mathbf{A} = \\begin{bmatrix} 2 & -3 & -1 \\\\ 3 & 2 & -5 \\\\ 2 & 4 & -1 \\end{bmatrix}, \\qquad \\mathbf{b} = \\begin{bmatrix} 3 \\\\ -9 \\\\ -5 \\end{bmatrix}$$",
           solution: `
-            <p><strong>1. Normalkan $R_1 \\leftarrow \\frac{1}{2}R_1$:</strong> $\\left[\\begin{array}{ccc|c} 1 & -3/2 & -1/2 & 3/2 \\\\ 3 & 2 & -5 & -9 \\\\ 2 & 4 & -1 & -5 \\end{array}\\right]$</p>
-            <p><strong>2. Nolkan kolom 1 ($R_2 \\leftarrow R_2 - 3R_1$, $R_3 \\leftarrow R_3 - 2R_1$):</strong> $\\left[\\begin{array}{ccc|c} 1 & -3/2 & -1/2 & 3/2 \\\\ 0 & 13/2 & -7/2 & -27/2 \\\\ 0 & 7 & 0 & -8 \\end{array}\\right]$</p>
-            <p><strong>3. Normalkan $R_2 \\leftarrow \\frac{2}{13}R_2$, lalu nolkan kolom 2 di $R_1$ dan $R_3$:</strong><br/>
-            Didapat $R_3 = [0,\\; 0,\\; 49/13 \\mid 85/13] \\implies x_3 = \\mathbf{85/49}$.</p>
-            <p><strong>4. Nolkan kolom 3 ke atas:</strong> $x_2 = \\mathbf{-8/7}$ dan $x_1 = \\mathbf{32/49}$.</p>
+            <p><strong>Langkah 1 — Normalkan Baris 1 ($R_1 \\leftarrow \\frac{1}{2}R_1$):</strong></p>
+            $$\\left[\\begin{array}{ccc|c} 1 & -3/2 & -1/2 & 3/2 \\\\ 3 & 2 & -5 & -9 \\\\ 2 & 4 & -1 & -5 \\end{array}\\right]$$
+            <p><strong>Langkah 2 — Nolkan kolom 1 di bawah pivot ($R_2 \\leftarrow R_2 - 3R_1$ dan $R_3 \\leftarrow R_3 - 2R_1$):</strong></p>
+            $$\\left[\\begin{array}{ccc|c} 1 & -3/2 & -1/2 & 3/2 \\\\ 0 & 13/2 & -7/2 & -27/2 \\\\ 0 & 7 & 0 & -8 \\end{array}\\right]$$
+            <p><strong>Langkah 3 — Normalkan Baris 2 ($R_2 \\leftarrow \\frac{2}{13}R_2$):</strong></p>
+            $$\\left[\\begin{array}{ccc|c} 1 & -3/2 & -1/2 & 3/2 \\\\ 0 & 1 & -7/13 & -27/13 \\\\ 0 & 7 & 0 & -8 \\end{array}\\right]$$
+            <p><strong>Langkah 4 — Nolkan kolom 2 di atas &amp; bawah pivot ($R_1 \\leftarrow R_1 + \\frac{3}{2}R_2$ dan $R_3 \\leftarrow R_3 - 7R_2$):</strong></p>
+            $$\\left[\\begin{array}{ccc|c} 1 & 0 & -17/13 & -21/13 \\\\ 0 & 1 & -7/13 & -27/13 \\\\ 0 & 0 & 49/13 & 85/13 \\end{array}\\right]$$
+            <p><strong>Langkah 5 — Normalkan Baris 3 ($R_3 \\leftarrow \\frac{13}{49}R_3$) lalu nolkan kolom 3 ke atas:</strong></p>
+            $$\\left[\\begin{array}{ccc|c} 1 & 0 & 0 & 32/49 \\\\ 0 & 1 & 0 & -8/7 \\\\ 0 & 0 & 1 & 85/49 \\end{array}\\right]$$
+            <p><strong>Solusi langsung terbaca:</strong></p>
+            $$\\begin{aligned}
+            x_1 &= \\frac{32}{49} \\approx 0.6531 \\\\[4pt]
+            x_2 &= -\\frac{8}{7} \\approx -1.1429 \\\\[4pt]
+            x_3 &= \\frac{85}{49} \\approx 1.7347
+            \\end{aligned}$$
           `
         },
         {
@@ -516,10 +527,47 @@ def gauss_scaled_pivoting(A, b):
           source: "Slide",
           problem: "Selesaikan dengan Eliminasi Gauss + Scaled Row Pivoting:<br/>$$\\begin{bmatrix} 2 & -1 & 0 & 0 \\\\ 0 & 0 & -1 & 1 \\\\ 0 & -1 & 2 & -1 \\\\ -1 & 2 & -1 & 0 \\end{bmatrix} \\begin{bmatrix} x_1 \\\\ x_2 \\\\ x_3 \\\\ x_4 \\end{bmatrix} = \\begin{bmatrix} 1 \\\\ 0 \\\\ 0 \\\\ 0 \\end{bmatrix}$$",
           solution: `
-            <p><strong>1.</strong> $s = [2, 1, 2, 2]^T$. Kolom 1: $r_{11}=1$ terbesar. Eliminasi $R_4 \\leftarrow R_4 + 0.5R_1 = [0, 1.5, -1, 0 \\mid 0.5]$.</p>
-            <p><strong>2.</strong> Kolom 2: $r_{42} = 1.5/2 = 0.75$ terbesar $\\implies$ tukar $R_2 \\leftrightarrow R_4$. Eliminasi $R_3 \\leftarrow R_3 + \\frac{2}{3}R_2 = [0, 0, \\frac{4}{3}, -1 \\mid \\frac{1}{3}]$.</p>
-            <p><strong>3.</strong> Kolom 3: $r_{43} = 1/1 = 1 > r_{33} = (4/3)/2 \\implies$ tukar $R_3 \\leftrightarrow R_4$. Eliminasi $R_4 \\leftarrow R_4 + \\frac{4}{3}R_3 = [0, 0, 0, \\frac{1}{3} \\mid \\frac{1}{3}]$.</p>
-            <p><strong>4. Back Substitution:</strong> $x_4 = 1,\\; x_3 = 1,\\; x_2 = 1,\\; x_1 = 1$.</p>
+            <p><strong>Langkah 1 — Hitung scale factor awal $\\mathbf{s}$:</strong></p>
+            $$\\begin{aligned}
+            s_1 &= \\max(|2|, |-1|, 0, 0) = 2 \\\\
+            s_2 &= \\max(0, 0, |-1|, |1|) = 1 \\\\
+            s_3 &= \\max(0, |-1|, |2|, |-1|) = 2 \\\\
+            s_4 &= \\max(|-1|, |2|, |-1|, 0) = 2
+            \\end{aligned}$$
+            <p><strong>Langkah 2 — Kolom 1 (cek rasio pivot &amp; eliminasi):</strong></p>
+            $$\\begin{aligned}
+            r_{11} &= |2|/2 = \\mathbf{1.0} \\quad (\\text{terbesar!}) \\\\
+            r_{21} &= 0, \\quad r_{31} = 0 \\\\
+            r_{41} &= |-1|/2 = 0.5
+            \\end{aligned}$$
+            <p>Baris 1 tetap pivot. Eliminasi $A_{41} = -1$ ($l_{41} = -1/2 = -0.5$, $R_4 \\leftarrow R_4 + 0.5 R_1$):<br/>
+            $R_4 = [-1+1,\\; 2-0.5,\\; -1+0,\\; 0+0 \\mid 0+0.5] = [0,\\; 1.5,\\; -1,\\; 0 \\mid 0.5]$:</p>
+            $$\\left[\\begin{array}{cccc|c} 2 & -1 & 0 & 0 & 1 \\\\ 0 & 0 & -1 & 1 & 0 \\\\ 0 & -1 & 2 & -1 & 0 \\\\ 0 & 1.5 & -1 & 0 & 0.5 \\end{array}\\right], \\qquad \\mathbf{s} = \\begin{bmatrix} 2 \\\\ 1 \\\\ 2 \\\\ 2 \\end{bmatrix}$$
+            <p><strong>Langkah 3 — Kolom 2 (cek rasio baris 2–4, tukar baris &amp; eliminasi):</strong></p>
+            $$\\begin{aligned}
+            r_{22} &= 0/1 = 0 \\\\
+            r_{32} &= |-1|/2 = 0.50 \\\\
+            r_{42} &= |1.5|/2 = \\mathbf{0.75} \\quad (\\text{terbesar!})
+            \\end{aligned}$$
+            <p><strong>Tukar $R_2 \\leftrightarrow R_4$</strong> (dan $s_2 \\leftrightarrow s_4$):</p>
+            $$\\left[\\begin{array}{cccc|c} 2 & -1 & 0 & 0 & 1 \\\\ 0 & 1.5 & -1 & 0 & 0.5 \\\\ 0 & -1 & 2 & -1 & 0 \\\\ 0 & 0 & -1 & 1 & 0 \\end{array}\\right], \\qquad \\mathbf{s} = \\begin{bmatrix} 2 \\\\ 2 \\\\ 2 \\\\ 1 \\end{bmatrix}$$
+            <p>Eliminasi $A'_{32} = -1$ ($l_{32} = -1/1.5 = -\\frac{2}{3}$, $R_3 \\leftarrow R_3 + \\frac{2}{3}R_2$):<br/>
+            $R_3 = [0,\\; 0,\\; 2 - \\frac{2}{3},\\; -1 \\mid \\frac{1}{3}] = [0,\\; 0,\\; \\frac{4}{3},\\; -1 \\mid \\frac{1}{3}]$:</p>
+            $$\\left[\\begin{array}{cccc|c} 2 & -1 & 0 & 0 & 1 \\\\ 0 & 1.5 & -1 & 0 & 0.5 \\\\ 0 & 0 & 4/3 & -1 & 1/3 \\\\ 0 & 0 & -1 & 1 & 0 \\end{array}\\right]$$
+            <p><strong>Langkah 4 — Kolom 3 (cek rasio baris 3–4, tukar baris &amp; eliminasi):</strong></p>
+            $$\\begin{aligned}
+            r_{33} &= (4/3)/2 = 2/3 \\approx 0.667 \\\\
+            r_{43} &= |-1|/1 = \\mathbf{1.000} \\quad (\\text{terbesar!})
+            \\end{aligned}$$
+            <p><strong>Tukar $R_3 \\leftrightarrow R_4$</strong> (dan $s_3 \\leftrightarrow s_4$), lalu eliminasi $A''_{43} = \\frac{4}{3}$ ($R_4 \\leftarrow R_4 + \\frac{4}{3}R_3$):</p>
+            $$\\left[\\begin{array}{cccc|c} 2 & -1 & 0 & 0 & 1 \\\\ 0 & 1.5 & -1 & 0 & 0.5 \\\\ 0 & 0 & -1 & 1 & 0 \\\\ 0 & 0 & 0 & 1/3 & 1/3 \\end{array}\\right]$$
+            <p><strong>Langkah 5 — Back Substitution (dari bawah ke atas):</strong></p>
+            $$\\begin{aligned}
+            \\frac{1}{3} x_4 = \\frac{1}{3} &\\implies x_4 = \\mathbf{1} \\\\[4pt]
+            -x_3 + 1 = 0 &\\implies x_3 = \\mathbf{1} \\\\[4pt]
+            1.5 x_2 - 1 = 0.5 &\\implies 1.5 x_2 = 1.5 \\implies x_2 = \\mathbf{1} \\\\[4pt]
+            2 x_1 - 1 = 1 &\\implies 2 x_1 = 2 \\implies x_1 = \\mathbf{1}
+            \\end{aligned}$$
           `
         }
       ]
@@ -666,7 +714,41 @@ def gauss_seidel(A, b, tol=1e-5, max_iter=100):
           source: "Slide",
           problem: "Selesaikan dengan Gauss-Seidel:<br/>$$\\begin{bmatrix} 12 & -2 & 3 & 1 \\\\ -2 & 15 & 6 & -3 \\\\ 1 & 6 & 20 & -4 \\\\ 0 & -3 & 2 & 9 \\end{bmatrix} \\mathbf{x} = \\begin{bmatrix} 0 \\\\ 0 \\\\ 20 \\\\ 0 \\end{bmatrix}$$",
           solution: `
-            <p>Sudah diagonally dominant. Iter 1: $(0, 0, 1, -0.2222)$; Iter 2: $(-0.2315, -0.4753, 1.1097, -0.4050)$; konvergen ke <strong>$[-0.3125,\\; -0.5625,\\; 1.1250,\\; -0.4375]^T$</strong>.</p>
+            <p><strong>Langkah 1 — Cek Diagonal Dominance:</strong></p>
+            <ul class="step-list">
+              <li>Baris 1: $|12| > |-2| + |3| + |1| = 6$ ✓</li>
+              <li>Baris 2: $|15| > |-2| + |6| + |-3| = 11$ ✓</li>
+              <li>Baris 3: $|20| > |1| + |6| + |-4| = 11$ ✓</li>
+              <li>Baris 4: $|9| > |0| + |-3| + |2| = 5$ ✓</li>
+            </ul>
+            <p><strong>Langkah 2 — Susun rumus iterasi Gauss-Seidel:</strong></p>
+            $$\\begin{aligned}
+            x_1 &= \\frac{2x_2 - 3x_3 - x_4}{12} \\\\[4pt]
+            x_2 &= \\frac{2x_1 - 6x_3 + 3x_4}{15} \\\\[4pt]
+            x_3 &= \\frac{20 - x_1 - 6x_2 + 4x_4}{20} \\\\[4pt]
+            x_4 &= \\frac{3x_2 - 2x_3}{9}
+            \\end{aligned}$$
+            <p><strong>Langkah 3 — Iterasi 1 (mulai dari $0, 0, 0, 0$):</strong></p>
+            $$\\begin{aligned}
+            x_1 &= 0 \\\\
+            x_2 &= 0 \\\\
+            x_3 &= \\frac{20}{20} = 1.0000 \\\\
+            x_4 &= \\frac{0 - 2(1)}{9} = -0.2222
+            \\end{aligned}$$
+            <p><strong>Langkah 4 — Iterasi 2 (langsung pakai nilai terbaru):</strong></p>
+            $$\\begin{aligned}
+            x_1 &= \\frac{0 - 3(1) - (-0.2222)}{12} = -0.2315 \\\\
+            x_2 &= \\frac{2(-0.2315) - 6(1) + 3(-0.2222)}{15} = -0.4753 \\\\
+            x_3 &= \\frac{20 - (-0.2315) - 6(-0.4753) + 4(-0.2222)}{20} = 1.1097 \\\\
+            x_4 &= \\frac{3(-0.4753) - 2(1.1097)}{9} = -0.4050
+            \\end{aligned}$$
+            <p>Dilanjutkan beberapa iterasi akan konvergen ke solusi eksak:</p>
+            $$\\begin{aligned}
+            x_1 &= -0.3125 \\\\
+            x_2 &= -0.5625 \\\\
+            x_3 &= 1.1250 \\\\
+            x_4 &= -0.4375
+            \\end{aligned}$$
           `
         }
       ]

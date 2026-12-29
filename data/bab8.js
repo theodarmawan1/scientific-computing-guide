@@ -92,8 +92,24 @@ window.CHAPTERS.push({
           source: "Slide",
           problem: "Untuk $y' + 4y = x^2$, $y(0) = 1$, hitung $y(0.1)$ dengan 2 langkah Taylor orde 2 ($h = 0.05$).",
           solution: `
-            <p>Langkah 1 ($0 \\to 0.05$): $y(0.05) = 1 - 4(0.05) + \\frac{16}{2}(0.05)^2 = 0.8200$.<br/>
-            Langkah 2 ($0.05 \\to 0.10$): $y'(0.05)=-3.2775, y''(0.05)=13.2100 \\implies y(0.10) = 0.82 - 0.163875 + 0.016513 = \\mathbf{0.672638}$.</p>
+            <p><strong>Rumus turunan:</strong></p>
+            $$\\begin{aligned}
+            y' &= -4y + x^2 \\\\
+            y'' &= 16y - 4x^2 + 2x
+            \\end{aligned}$$
+            <p><strong>Langkah 1 ($x = 0 \\to 0.05$, dengan $y(0) = 1$ dan $h = 0.05$):</strong></p>
+            $$\\begin{aligned}
+            y'(0) &= -4(1) + 0 = -4 \\\\
+            y''(0) &= 16(1) - 0 + 0 = 16 \\\\
+            y(0.05) &= 1 + (-4)(0.05) + \\frac{16}{2!}(0.05)^2 = 1 - 0.2 + 0.02 = 0.8200
+            \\end{aligned}$$
+            <p><strong>Langkah 2 ($x = 0.05 \\to 0.10$, dengan $y(0.05) = 0.8200$ dan $h = 0.05$):</strong></p>
+            $$\\begin{aligned}
+            y'(0.05) &= -4(0.82) + (0.05)^2 = -3.2775 \\\\
+            y''(0.05) &= 16(0.82) - 4(0.05)^2 + 2(0.05) = 13.2100 \\\\
+            y(0.10) &= 0.8200 + (-3.2775)(0.05) + \\frac{13.2100}{2!}(0.05)^2 \\\\
+            &= 0.8200 - 0.163875 + 0.016513 = \\mathbf{0.672638}
+            \\end{aligned}$$
           `
         }
       ]

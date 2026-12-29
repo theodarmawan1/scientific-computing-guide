@@ -136,9 +136,20 @@ print("f''(0.2)=", (y[1] - 2*y[2] + y[3]) / h**2)`
           source: "Slide",
           problem: "Dari $x = [2.36, 2.37, 2.38, 2.39]$, $f(x) = [0.85866, 0.86289, 0.86710, 0.87129]$, hitung $f'(2.36)$ dan $f''(2.36)$ orde $O(h^2)$.",
           solution: `
-            <p>Forward $O(h^2)$ dengan $h=0.01$:<br/>
-            $f'(2.36) = \\frac{-3(0.85866)+4(0.86289)-0.86710}{0.02} = \\mathbf{0.4240}$.<br/>
-            $f''(2.36) = \\frac{2(0.85866)-5(0.86289)+4(0.86710)-0.87129}{0.0001} = \\mathbf{-0.20}$.</p>
+            <p><strong>Langkah 1 — Pilih rumus yang tepat:</strong><br/>
+            Titik $x = 2.36$ berada di ujung paling kiri dengan $h = 0.01$, sehingga kita gunakan <strong>Second Forward Difference $O(h^2)$</strong>.</p>
+            <p><strong>Langkah 2 — Hitung $f'(2.36)$:</strong></p>
+            $$\\begin{aligned}
+            f'(2.36) &= \\frac{-3f(2.36) + 4f(2.37) - f(2.38)}{2h} \\\\[4pt]
+            &= \\frac{-3(0.85866) + 4(0.86289) - 0.86710}{2(0.01)} \\\\[4pt]
+            &= \\frac{-2.57598 + 3.45156 - 0.86710}{0.02} = \\frac{0.00848}{0.02} = \\mathbf{0.4240}
+            \\end{aligned}$$
+            <p><strong>Langkah 3 — Hitung $f''(2.36)$:</strong></p>
+            $$\\begin{aligned}
+            f''(2.36) &= \\frac{2f(2.36) - 5f(2.37) + 4f(2.38) - f(2.39)}{h^2} \\\\[4pt]
+            &= \\frac{2(0.85866) - 5(0.86289) + 4(0.86710) - 0.87129}{(0.01)^2} \\\\[4pt]
+            &= \\frac{-0.00002}{0.0001} = \\mathbf{-0.20}
+            \\end{aligned}$$
           `
         }
       ]
@@ -211,7 +222,15 @@ print("f''(0.2)=", (y[1] - 2*y[2] + y[3]) / h**2)`
           source: "Tambahan",
           problem: "Central difference $O(h^2)$ untuk $(e^x)'$ di $x=0$ memberi $g(0.2) = 1.006680$ dan $g(0.1) = 1.001668$. Hitung hasil Richardson Extrapolation dan bandingkan dengan eksak $e^0 = 1$.",
           solution: `
-            <p>$G = \\frac{4(1.001668) - 1.006680}{3} = \\frac{2.999992}{3} = \\mathbf{0.999997}$ (error hanya $3 \\times 10^{-6}$!).</p>
+            <p><strong>Langkah 1 — Identifikasi parameter:</strong><br/>
+            Central difference memiliki orde $p = 2$, dengan $h_1 = 0.2$ dan $h_2 = 0.1 = h_1 / 2$.</p>
+            <p><strong>Langkah 2 — Substitusi ke rumus Richardson Extrapolation:</strong></p>
+            $$\\begin{aligned}
+            G &= \\frac{2^2 g(0.1) - g(0.2)}{2^2 - 1} \\\\[4pt]
+            &= \\frac{4(1.001668) - 1.006680}{3} \\\\[4pt]
+            &= \\frac{4.006672 - 1.006680}{3} = \\frac{2.999992}{3} = \\mathbf{0.999997}
+            \\end{aligned}$$
+            <p>Error terhadap nilai eksak $e^0 = 1$ hanya $0.000003$ ($3 \\times 10^{-6}$)!</p>
           `
         }
       ]
@@ -306,7 +325,23 @@ print(f"f'(2) = {a1 + 2*a2*2:.4f}, f''(2) = {2*a2:.4f}")`
           source: "Tambahan",
           problem: "Dari $(0, 1), (1, 3), (3, 13)$, cari $f'(1.5)$ dan $f''(1.5)$.",
           solution: `
-            <p>$P_2(x) = 1 + x + x^2 \\implies f'(1.5) = 1 + 2(1.5) = \\mathbf{4}$, $f''(1.5) = \\mathbf{2}$.</p>
+            <p><strong>Langkah 1 — Substitusi ketiga titik ke $P_2(x) = a_0 + a_1 x + a_2 x^2$:</strong></p>
+            $$\\begin{aligned}
+            x = 0: &\\quad a_0 = 1 \\\\
+            x = 1: &\\quad 1 + a_1 + a_2 = 3 \\implies a_1 + a_2 = 2 \\\\
+            x = 3: &\\quad 1 + 3a_1 + 9a_2 = 13 \\implies a_1 + 3a_2 = 4
+            \\end{aligned}$$
+            <p><strong>Langkah 2 — Eliminasi untuk mencari $a_1, a_2$:</strong></p>
+            $$\\begin{aligned}
+            (a_1 + 3a_2) - (a_1 + a_2) &= 4 - 2 \\implies 2a_2 = 2 \\implies a_2 = 1 \\\\
+            a_1 &= 2 - 1 = 1
+            \\end{aligned}$$
+            <p>Sehingga $P_2(x) = 1 + x + x^2$.</p>
+            <p><strong>Langkah 3 — Evaluasi turunan di $x = 1.5$:</strong></p>
+            $$\\begin{aligned}
+            f'(1.5) &\\approx P'_2(1.5) = 1 + 2(1.5) = \\mathbf{4} \\\\
+            f''(1.5) &\\approx P''_2(1.5) = \\mathbf{2}
+            \\end{aligned}$$
           `
         }
       ]
