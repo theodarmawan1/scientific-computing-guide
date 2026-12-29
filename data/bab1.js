@@ -432,12 +432,14 @@ print(f"E_t = {et:.10f} | |E_t| = {abs(et):.10f} | eps_t = {(et/true_val)*100:.8
           solution: `
             <p><strong>Kasus A — Jembatan:</strong></p>
             <ol class="step-list">
-              <li>$E_t = 9999 - 10000 = -1\\text{ cm}$, $|E_t| = 1\\text{ cm}$</li>
+              <li>$E_t = 9999 - 10000 = -1\\text{ cm}$</li>
+              <li>$|E_t| = 1\\text{ cm}$</li>
               <li>$\\varepsilon_t = \\frac{-1}{9999} \\times 100\\% = \\mathbf{-0.0100\\%}$</li>
             </ol>
             <p><strong>Kasus B — Paku:</strong></p>
             <ol class="step-list">
-              <li>$E_t = 9 - 10 = -1\\text{ cm}$, $|E_t| = 1\\text{ cm}$</li>
+              <li>$E_t = 9 - 10 = -1\\text{ cm}$</li>
+              <li>$|E_t| = 1\\text{ cm}$</li>
               <li>$\\varepsilon_t = \\frac{-1}{9} \\times 100\\% = \\mathbf{-11.1111\\%}$</li>
             </ol>
             <p><strong>Kesimpulan:</strong> Absolute error keduanya sama ($1\\text{ cm}$), tetapi secara relatif pengukuran jembatan ($0.01\\%$) jauh lebih akurat dibanding paku ($11.11\\%$).</p>

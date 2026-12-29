@@ -151,8 +151,12 @@ print("Solusi:", np.linalg.solve(A, b))`
             <p><strong>Langkah 3 — Nolkan $a'_{32} = -1$ ($l_{32} = -1/2 = -0.5$, $R_3 \\leftarrow R_3 + 0.5 R_2$):</strong><br/>
             $R_3 = [0,\\; -1+1,\\; -3+0.5 \\mid -5+2] = [0,\\; 0,\\; -2.5 \\mid -3]$:</p>
             $$\\left[\\begin{array}{ccc|c} 1 & 1 & 2 & 6 \\\\ 0 & 2 & 1 & 4 \\\\ 0 & 0 & -2.5 & -3 \\end{array}\\right]$$
-            <p><strong>Langkah 4 — Back Substitution:</strong><br/>
-            $x_3 = \\frac{-3}{-2.5} = \\mathbf{1.2}$, $x_2 = \\frac{4 - 1.2}{2} = \\mathbf{1.4}$, $x_1 = 6 - 1.4 - 2(1.2) = \\mathbf{2.2}$.</p>
+            <p><strong>Langkah 4 — Back Substitution:</strong></p>
+            $$\\begin{aligned}
+            x_3 &= \\frac{-3}{-2.5} = \\mathbf{1.2} \\\\
+            x_2 &= \\frac{4 - 1.2}{2} = \\mathbf{1.4} \\\\
+            x_1 &= 6 - 1.4 - 2(1.2) = \\mathbf{2.2}
+            \\end{aligned}$$
           `
         }
       ],
@@ -171,8 +175,15 @@ print("Solusi:", np.linalg.solve(A, b))`
             $$\\left[\\begin{array}{ccccc|c} 1 & 2 & 0 & -2 & 0 & -4 \\\\ 0 & 1 & 0 & 2 & -1 & 1 \\\\ 0 & 0 & 2 & 1 & 2 & 1 \\\\ 0 & 0 & 0 & -0.5 & 1 & -1.5 \\\\ 0 & 0 & 0 & -1 & 1 & -2 \\end{array}\\right]$$
             <p><strong>Langkah 4 — $R_5 \\leftarrow R_5 - 2 R_4$:</strong></p>
             $$\\left[\\begin{array}{ccccc|c} 1 & 2 & 0 & -2 & 0 & -4 \\\\ 0 & 1 & 0 & 2 & -1 & 1 \\\\ 0 & 0 & 2 & 1 & 2 & 1 \\\\ 0 & 0 & 0 & -0.5 & 1 & -1.5 \\\\ 0 & 0 & 0 & 0 & -1 & 1 \\end{array}\\right]$$
-            <p><strong>Langkah 5 — Back Substitution:</strong><br/>
-            $x_5 = -1$, $x_4 = 1$, $x_3 = 1$, $x_2 = -2$, $x_1 = 2$. Jadi $\\mathbf{x} = [2, -2, 1, 1, -1]^T$.</p>
+            <p><strong>Langkah 5 — Back Substitution:</strong></p>
+            $$\\begin{aligned}
+            x_5 &= -1 \\\\
+            x_4 &= 1 \\\\
+            x_3 &= 1 \\\\
+            x_2 &= -2 \\\\
+            x_1 &= 2
+            \\end{aligned}$$
+            <p>Jadi $\\mathbf{x} = [2, -2, 1, 1, -1]^T$.</p>
           `
         }
       ]
@@ -301,11 +312,19 @@ def doolittle_lu(A):
             <p><strong>Langkah 2 — Eliminasi $A'_{32}=8$ ($L_{32}=8/(-8)=-1$, $R_3 \\leftarrow R_3 + R_2$):</strong><br/>
             $R_3 = [0,\\; 8-8,\\; 3-2] = [0,\\; 0,\\; 1]$:</p>
             $$\\mathbf{L} = \\begin{bmatrix} 1 & 0 & 0 \\\\ 2 & 1 & 0 \\\\ -1 & -1 & 1 \\end{bmatrix}, \\qquad \\mathbf{U} = \\begin{bmatrix} 2 & 1 & 1 \\\\ 0 & -8 & -2 \\\\ 0 & 0 & 1 \\end{bmatrix}$$
-            <p><strong>Langkah 3 — Forward Substitution ($\\mathbf{Ly} = [5, -2, 9]^T$):</strong><br/>
-            $y_1 = 5$, $y_2 = -2 - 2(5) = -12$, $y_3 = 9 - (-1)(5) - (-1)(-12) = 9 + 5 - 12 = 2$.</p>
-            <p><strong>Langkah 4 — Back Substitution ($\\mathbf{Ux} = [5, -12, 2]^T$):</strong><br/>
-            $x_3 = 2$, $-8x_2 - 2(2) = -12 \\implies x_2 = 1$, $2x_1 + 1 + 2 = 5 \\implies x_1 = 1$.<br/>
-            <strong>Solusi:</strong> $\\mathbf{x} = [1,\\; 1,\\; 2]^T$.</p>
+            <p><strong>Langkah 3 — Forward Substitution ($\\mathbf{Ly} = [5, -2, 9]^T$):</strong></p>
+            $$\\begin{aligned}
+            y_1 &= 5 \\\\
+            y_2 &= -2 - 2(5) = -12 \\\\
+            y_3 &= 9 - (-1)(5) - (-1)(-12) = 9 + 5 - 12 = 2
+            \\end{aligned}$$
+            <p><strong>Langkah 4 — Back Substitution ($\\mathbf{Ux} = [5, -12, 2]^T$):</strong></p>
+            $$\\begin{aligned}
+            x_3 &= 2 \\\\
+            -8x_2 - 2(2) = -12 &\\implies x_2 = 1 \\\\
+            2x_1 + 1 + 2 = 5 &\\implies x_1 = 1
+            \\end{aligned}$$
+            <p><strong>Solusi:</strong> $\\mathbf{x} = [1,\\; 1,\\; 2]^T$.</p>
           `
         },
         {
@@ -416,11 +435,19 @@ def gauss_scaled_pivoting(A, b):
           source: "Slide",
           problem: "Selesaikan $\\mathbf{Ax} = \\mathbf{b}$ menggunakan Eliminasi Gauss dengan <em>Scaled Row Pivoting</em>:<br/>$$\\mathbf{A} = \\begin{bmatrix} 2 & -2 & 6 \\\\ -2 & 4 & 3 \\\\ -1 & 8 & 4 \\end{bmatrix}, \\qquad \\mathbf{b} = \\begin{bmatrix} 16 \\\\ 0 \\\\ -1 \\end{bmatrix}$$",
           solution: `
-            <p><strong>Langkah 1 — Hitung scale factor $\\mathbf{s}$:</strong><br/>
-            $s_1 = \\max(2,2,6) = 6$, $s_2 = \\max(2,4,3) = 4$, $s_3 = \\max(1,8,4) = 8$.</p>
-            <p><strong>Langkah 2 — Cek rasio kolom 1:</strong><br/>
-            $r_{11} = 2/6 = 1/3$, $r_{21} = 2/4 = \\mathbf{1/2}$ (terbesar!), $r_{31} = 1/8$.<br/>
-            <strong>Tukar $R_1 \\leftrightarrow R_2$</strong> (termasuk $s_1 \\leftrightarrow s_2$):</p>
+            <p><strong>Langkah 1 — Hitung scale factor $\\mathbf{s}$:</strong></p>
+            $$\\begin{aligned}
+            s_1 &= \\max(2, 2, 6) = 6 \\\\
+            s_2 &= \\max(2, 4, 3) = 4 \\\\
+            s_3 &= \\max(1, 8, 4) = 8
+            \\end{aligned}$$
+            <p><strong>Langkah 2 — Cek rasio kolom 1:</strong></p>
+            $$\\begin{aligned}
+            r_{11} &= 2/6 = 1/3 \\\\
+            r_{21} &= 2/4 = \\mathbf{1/2} \\quad (\\text{terbesar!}) \\\\
+            r_{31} &= 1/8
+            \\end{aligned}$$
+            <p><strong>Tukar $R_1 \\leftrightarrow R_2$</strong> (termasuk $s_1 \\leftrightarrow s_2$):</p>
             $$\\left[\\begin{array}{ccc|c} -2 & 4 & 3 & 0 \\\\ 2 & -2 & 6 & 16 \\\\ -1 & 8 & 4 & -1 \\end{array}\\right], \\qquad \\mathbf{s} = \\begin{bmatrix} 4 \\\\ 6 \\\\ 8 \\end{bmatrix}$$
             <p><strong>Langkah 3a — Eliminasi $A_{21} = 2$ ($l_{21} = 2/(-2) = -1$, $R_2 \\leftarrow R_2 + R_1$):</strong><br/>
             $R_2 = [2-2,\\; -2+4,\\; 6+3 \\mid 16+0] = [0,\\; 2,\\; 9 \\mid 16]$:</p>
@@ -428,16 +455,23 @@ def gauss_scaled_pivoting(A, b):
             <p><strong>Langkah 3b — Eliminasi $A_{31} = -1$ ($l_{31} = (-1)/(-2) = 0.5$, $R_3 \\leftarrow R_3 - 0.5 R_1$):</strong><br/>
             $R_3 = [-1+1,\\; 8-2,\\; 4-1.5 \\mid -1-0] = [0,\\; 6,\\; 5/2 \\mid -1]$:</p>
             $$\\left[\\begin{array}{ccc|c} -2 & 4 & 3 & 0 \\\\ 0 & 2 & 9 & 16 \\\\ 0 & 6 & 5/2 & -1 \\end{array}\\right], \\qquad \\mathbf{s} = \\begin{bmatrix} 4 \\\\ 6 \\\\ 8 \\end{bmatrix}$$
-            <p><strong>Langkah 4 — Cek rasio kolom 2 (hanya baris 2 &amp; 3):</strong><br/>
-            $r_{22} = |2|/6 = 1/3$, $r_{32} = |6|/8 = \\mathbf{3/4}$ (terbesar!).<br/>
-            <strong>Tukar $R_2 \\leftrightarrow R_3$</strong> (dan $s_2 \\leftrightarrow s_3$):</p>
+            <p><strong>Langkah 4 — Cek rasio kolom 2 (hanya baris 2 &amp; 3):</strong></p>
+            $$\\begin{aligned}
+            r_{22} &= |2|/6 = 1/3 \\\\
+            r_{32} &= |6|/8 = \\mathbf{3/4} \\quad (\\text{terbesar!})
+            \\end{aligned}$$
+            <p><strong>Tukar $R_2 \\leftrightarrow R_3$</strong> (dan $s_2 \\leftrightarrow s_3$):</p>
             $$\\left[\\begin{array}{ccc|c} -2 & 4 & 3 & 0 \\\\ 0 & 6 & 5/2 & -1 \\\\ 0 & 2 & 9 & 16 \\end{array}\\right], \\qquad \\mathbf{s} = \\begin{bmatrix} 4 \\\\ 8 \\\\ 6 \\end{bmatrix}$$
             <p><strong>Langkah 5 — Eliminasi $A'_{32} = 2$ ($l_{32} = 2/6 = 1/3$, $R_3 \\leftarrow R_3 - \\frac{1}{3} R_2$):</strong><br/>
             $R_3 = [0,\\; 2-2,\\; 9 - \\frac{5}{6} \\mid 16 - (-\\frac{1}{3})] = [0,\\; 0,\\; \\frac{49}{6} \\mid \\frac{49}{3}]$:</p>
             $$\\left[\\begin{array}{ccc|c} -2 & 4 & 3 & 0 \\\\ 0 & 6 & 5/2 & -1 \\\\ 0 & 0 & 49/6 & 49/3 \\end{array}\\right]$$
-            <p><strong>Langkah 6 — Back Substitution:</strong><br/>
-            $x_3 = \\frac{49/3}{49/6} = \\mathbf{2}$, $x_2 = \\frac{-1 - (5/2)(2)}{6} = \\frac{-6}{6} = \\mathbf{-1}$, $x_1 = \\frac{0 - 4(-1) - 3(2)}{-2} = \\mathbf{1}$.<br/>
-            <strong>Solusi:</strong> $\\mathbf{x}^T = [1,\\; -1,\\; 2]$.</p>
+            <p><strong>Langkah 6 — Back Substitution:</strong></p>
+            $$\\begin{aligned}
+            x_3 &= \\frac{49/3}{49/6} = \\mathbf{2} \\\\[4pt]
+            x_2 &= \\frac{-1 - (5/2)(2)}{6} = \\frac{-6}{6} = \\mathbf{-1} \\\\[4pt]
+            x_1 &= \\frac{0 - 4(-1) - 3(2)}{-2} = \\mathbf{1}
+            \\end{aligned}$$
+            <p><strong>Solusi:</strong> $\\mathbf{x}^T = [1,\\; -1,\\; 2]$.</p>
           `
         },
         {
@@ -535,18 +569,30 @@ def gauss_seidel(A, b, tol=1e-5, max_iter=100):
           source: "Slide",
           problem: "Selesaikan dengan metode Gauss-Seidel mulai dari $x_1 = x_2 = x_3 = 0$:<br/>$$\\begin{bmatrix} 4 & -1 & 1 \\\\ -1 & 4 & -2 \\\\ 1 & -2 & 4 \\end{bmatrix} \\begin{bmatrix} x_1 \\\\ x_2 \\\\ x_3 \\end{bmatrix} = \\begin{bmatrix} 12 \\\\ -1 \\\\ 5 \\end{bmatrix}$$",
           solution: `
-            <p><strong>Langkah 1 — Susun rumus iterasi (sudah diagonally dominant):</strong><br/>
-            $x_1 = \\frac{1}{4}(12 + x_2 - x_3)$, $x_2 = \\frac{1}{4}(-1 + x_1 + 2x_3)$, $x_3 = \\frac{1}{4}(5 - x_1 + 2x_2)$.</p>
-            <p><strong>Iterasi 1:</strong><br/>
-            $x_1 = \\frac{1}{4}(12 + 0 - 0) = 3.0000$<br/>
-            $x_2 = \\frac{1}{4}(-1 + 3 + 2(0)) = 0.5000$<br/>
-            $x_3 = \\frac{1}{4}(5 - 3 + 2(0.5)) = 0.7500$</p>
-            <p><strong>Iterasi 2:</strong><br/>
-            $x_1 = \\frac{1}{4}(12 + 0.5 - 0.75) = 2.9375$<br/>
-            $x_2 = \\frac{1}{4}(-1 + 2.9375 + 2(0.75)) = 0.85938$<br/>
-            $x_3 = \\frac{1}{4}(5 - 2.9375 + 2(0.85938)) = 0.94531$</p>
-            <p><strong>Iterasi 3:</strong><br/>
-            $x_1 = 2.97852$, $x_2 = 0.96729$, $x_3 = 0.98902$.</p>
+            <p><strong>Langkah 1 — Susun rumus iterasi (sudah diagonally dominant):</strong></p>
+            $$\\begin{aligned}
+            x_1 &= \\frac{1}{4}(12 + x_2 - x_3) \\\\[4pt]
+            x_2 &= \\frac{1}{4}(-1 + x_1 + 2x_3) \\\\[4pt]
+            x_3 &= \\frac{1}{4}(5 - x_1 + 2x_2)
+            \\end{aligned}$$
+            <p><strong>Iterasi 1:</strong></p>
+            $$\\begin{aligned}
+            x_1 &= \\frac{1}{4}(12 + 0 - 0) = 3.0000 \\\\
+            x_2 &= \\frac{1}{4}(-1 + 3 + 2(0)) = 0.5000 \\\\
+            x_3 &= \\frac{1}{4}(5 - 3 + 2(0.5)) = 0.7500
+            \\end{aligned}$$
+            <p><strong>Iterasi 2:</strong></p>
+            $$\\begin{aligned}
+            x_1 &= \\frac{1}{4}(12 + 0.5 - 0.75) = 2.9375 \\\\
+            x_2 &= \\frac{1}{4}(-1 + 2.9375 + 2(0.75)) = 0.85938 \\\\
+            x_3 &= \\frac{1}{4}(5 - 2.9375 + 2(0.85938)) = 0.94531
+            \\end{aligned}$$
+            <p><strong>Iterasi 3:</strong></p>
+            $$\\begin{aligned}
+            x_1 &= 2.97852 \\\\
+            x_2 &= 0.96729 \\\\
+            x_3 &= 0.98902
+            \\end{aligned}$$
             <div class="table-wrap">
               <table class="notion-table">
                 <thead><tr><th>Iter</th><th>$x_1$</th><th>$x_2$</th><th>$x_3$</th><th>$\\max|\\varepsilon_{a,i}|$</th></tr></thead>
@@ -605,8 +651,13 @@ def gauss_seidel(A, b, tol=1e-5, max_iter=100):
           solution: `
             <p><strong>1. Tukar baris agar diagonally dominant:</strong> $R_2 \\to 1$, $R_3 \\to 2$, $R_1 \\to 3$:</p>
             $$\\begin{bmatrix} 7 & 1 & 1 \\\\ -3 & 7 & -1 \\\\ -2 & 5 & 9 \\end{bmatrix} \\mathbf{x} = \\begin{bmatrix} 6 \\\\ -26 \\\\ 1 \\end{bmatrix}$$
-            <p><strong>2. Iterasi:</strong> $x_1 = (6-x_2-x_3)/7$, $x_2 = (-26+3x_1+x_3)/7$, $x_3 = (1+2x_1-5x_2)/9$.<br/>
-            Iter 1: $(0.8571, -3.3469, 2.1610)$; Iter 2: $(1.0266, -2.9656, 1.9868)$; konvergen ke <strong>$x_1 = 1,\\; x_2 = -3,\\; x_3 = 2$</strong>.</p>
+            <p><strong>2. Rumus Iterasi:</strong></p>
+            $$\\begin{aligned}
+            x_1 &= \\frac{6 - x_2 - x_3}{7} \\\\
+            x_2 &= \\frac{-26 + 3x_1 + x_3}{7} \\\\
+            x_3 &= \\frac{1 + 2x_1 - 5x_2}{9}
+            \\end{aligned}$$
+            <p>Iter 1: $(0.8571, -3.3469, 2.1610)$<br/>Iter 2: $(1.0266, -2.9656, 1.9868)$<br/>Konvergen ke <strong>$x_1 = 1,\\; x_2 = -3,\\; x_3 = 2$</strong>.</p>
           `
         },
         {

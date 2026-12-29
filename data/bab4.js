@@ -35,14 +35,23 @@ window.CHAPTERS.push({
           source: "Slide",
           problem: "Hitung ekspansi Taylor untuk $f(x) = 5x^2 + 3x + 5$ di sekitar $a = 0$ dan $a = 1$, lalu verifikasi keduanya identik.",
           solution: `
-            <p><strong>Langkah 1 — Hitung semua turunan:</strong><br/>
-            $f(x) = 5x^2 + 3x + 5$, $f'(x) = 10x + 3$, $f''(x) = 10$, $f^{(k)}(x) = 0$ untuk $k \\ge 3$.</p>
-            <p><strong>Langkah 2 — Di sekitar $a = 0$:</strong><br/>
-            $f(0) = 5$, $f'(0) = 3$, $f''(0) = 10$:<br/>
-            $$f(x) = \\frac{5}{0!} + \\frac{3}{1!}x + \\frac{10}{2!}x^2 = 5 + 3x + 5x^2$$</p>
-            <p><strong>Langkah 3 — Di sekitar $a = 1$:</strong><br/>
-            $f(1) = 5 + 3 + 5 = 13$, $f'(1) = 10 + 3 = 13$, $f''(1) = 10$:<br/>
-            $$f(x) = 13 + 13(x-1) + \\frac{10}{2}(x-1)^2 = 13 + 13x - 13 + 5(x^2 - 2x + 1) = 5x^2 + 3x + 5 \\quad (\\text{Identik!})$$</p>
+            <p><strong>Langkah 1 — Hitung semua turunan:</strong></p>
+            $$\\begin{aligned}
+            f(x) &= 5x^2 + 3x + 5 \\\\
+            f'(x) &= 10x + 3 \\\\
+            f''(x) &= 10 \\\\
+            f^{(k)}(x) &= 0 \\quad (\\text{untuk } k \\ge 3)
+            \\end{aligned}$$
+            <p><strong>Langkah 2 — Di sekitar $a = 0$:</strong></p>
+            $$f(0) = 5, \\qquad f'(0) = 3, \\qquad f''(0) = 10$$
+            $$f(x) = \\frac{5}{0!} + \\frac{3}{1!}x + \\frac{10}{2!}x^2 = 5 + 3x + 5x^2$$
+            <p><strong>Langkah 3 — Di sekitar $a = 1$:</strong></p>
+            $$\\begin{aligned}
+            f(1) &= 5 + 3 + 5 = 13 \\\\
+            f'(1) &= 10 + 3 = 13 \\\\
+            f''(1) &= 10
+            \\end{aligned}$$
+            $$f(x) = 13 + 13(x-1) + \\frac{10}{2}(x-1)^2 = 13 + 13x - 13 + 5(x^2 - 2x + 1) = 5x^2 + 3x + 5 \\quad (\\text{Identik!})$$
           `
         },
         {

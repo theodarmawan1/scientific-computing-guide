@@ -172,8 +172,13 @@ def romberg(f, a, b, n=4):
           source: "Slide",
           problem: "Evaluasi $\\int_0^\\pi \\sin(x)\\,dx$ dengan Integrasi Romberg hingga 4 tempat desimal.",
           solution: `
-            <p><strong>Langkah 1 — Kolom 1 (Recursive Trapezoidal):</strong><br/>
-            $R_{1,1} = 0$, $R_{2,1} = 1.5708$, $R_{3,1} = 1.8961$, $R_{4,1} = 1.9742$.</p>
+            <p><strong>Langkah 1 — Kolom 1 (Recursive Trapezoidal):</strong></p>
+            $$\\begin{aligned}
+            R_{1,1} &= 0 \\\\
+            R_{2,1} &= 1.5708 \\\\
+            R_{3,1} &= 1.8961 \\\\
+            R_{4,1} &= 1.9742
+            \\end{aligned}$$
             <p><strong>Langkah 2 — Kolom 2 ($\\frac{4R_{i,1} - R_{i-1,1}}{3}$):</strong></p>
             <ul class="step-list">
               <li>$R_{2,2} = \\frac{4(1.5708) - 0}{3} = 2.0944$</li>
@@ -201,8 +206,11 @@ def romberg(f, a, b, n=4):
             $R_{1,1} = \\frac{1}{2}(1 + 0.5) = 0.750000$.<br/>
             $R_{2,1} = \\frac{0.75}{2} + 0.5\\left(\\frac{1}{1.5}\\right) = 0.375 + 0.333333 = 0.708333$.<br/>
             $R_{3,1} = \\frac{0.708333}{2} + 0.25\\left(\\frac{1}{1.25} + \\frac{1}{1.75}\\right) = 0.354167 + 0.342857 = 0.697024$.</p>
-            <p><strong>Kolom 2:</strong><br/>
-            $R_{2,2} = \\frac{4(0.708333) - 0.75}{3} = 0.694444$, $R_{3,2} = \\frac{4(0.697024) - 0.708333}{3} = 0.693254$.</p>
+            <p><strong>Kolom 2:</strong></p>
+            $$\\begin{aligned}
+            R_{2,2} &= \\frac{4(0.708333) - 0.75}{3} = 0.694444 \\\\[4pt]
+            R_{3,2} &= \\frac{4(0.697024) - 0.708333}{3} = 0.693254
+            \\end{aligned}$$
             <p><strong>Kolom 3:</strong><br/>
             $R_{3,3} = \\frac{16(0.693254) - 0.694444}{15} = \\mathbf{0.693175}$ (error hanya $0.000028$!).</p>
           `
@@ -215,8 +223,17 @@ def romberg(f, a, b, n=4):
           source: "Tambahan",
           problem: "Evaluasi $\\int_0^2 x^4\\,dx$ menggunakan Romberg sampai $R_{3,3}$.",
           solution: `
-            <p><strong>Kolom 1:</strong> $R_{1,1} = \\frac{2}{2}(0+16) = 16$; $R_{2,1} = 8 + 1(1^4) = 9$; $R_{3,1} = 4.5 + 0.5(0.5^4 + 1.5^4) = 4.5 + 2.5625 = 7.0625$.</p>
-            <p><strong>Kolom 2:</strong> $R_{2,2} = \\frac{36 - 16}{3} = 6.6667$; $R_{3,2} = \\frac{28.25 - 9}{3} = 6.4167$.</p>
+            <p><strong>Kolom 1:</strong></p>
+            $$\\begin{aligned}
+            R_{1,1} &= \\frac{2}{2}(0 + 16) = 16 \\\\
+            R_{2,1} &= 8 + 1(1^4) = 9 \\\\
+            R_{3,1} &= 4.5 + 0.5(0.5^4 + 1.5^4) = 4.5 + 2.5625 = 7.0625
+            \\end{aligned}$$
+            <p><strong>Kolom 2:</strong></p>
+            $$\\begin{aligned}
+            R_{2,2} &= \\frac{36 - 16}{3} = 6.6667 \\\\
+            R_{3,2} &= \\frac{28.25 - 9}{3} = 6.4167
+            \\end{aligned}$$
             <p><strong>Kolom 3:</strong> $R_{3,3} = \\frac{16(6.4167) - 6.6667}{15} = \\frac{96}{15} = \\mathbf{6.4000}$ (tepat eksak!).</p>
           `
         }
@@ -305,9 +322,12 @@ def gauss_legendre(f, a, b, num_nodes):
           problem: "Hitung $\\int_0^2 e^x\\,dx$ (eksak $e^2 - 1 = 6.389056$) dengan Gauss-Legendre 2 titik ($n=1$) dan 3 titik ($n=2$).",
           solution: `
             <p>Transformasi $[0, 2]$: $x_i = 1 + 1\\cdot\\xi_i$, pengali $\\frac{2-0}{2} = 1$.</p>
-            <p><strong>2 titik ($\\xi = \\pm 0.577350$, $A = 1$):</strong><br/>
-            $x_0 = 0.422650 \\implies e^{x_0} = 1.526000$; $x_1 = 1.577350 \\implies e^{x_1} = 4.842107$.<br/>
-            $I_2 = 1(1.526000 + 4.842107) = \\mathbf{6.368107}$ (error $0.33\\%$).</p>
+            <p><strong>2 titik ($\\xi = \\pm 0.577350$, $A = 1$):</strong></p>
+            $$\\begin{aligned}
+            x_0 &= 0.422650 \\implies e^{x_0} = 1.526000 \\\\
+            x_1 &= 1.577350 \\implies e^{x_1} = 4.842107 \\\\
+            I_2 &= 1(1.526000 + 4.842107) = \\mathbf{6.368107} \\quad (\\text{error } 0.33\\%)
+            \\end{aligned}$$
             <p><strong>3 titik ($\\xi = 0, \\pm 0.774597$):</strong><br/>
             $I_3 = 0.555556 e^{0.225403} + 0.888889 e^{1} + 0.555556 e^{1.774597} = 0.69601 + 2.41625 + 3.27664 = \\mathbf{6.38890}$ (error hanya $0.0024\\%$!).</p>
           `

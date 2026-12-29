@@ -155,11 +155,16 @@ def newton_divided_diff(x, y):
             </ul>
             <p><strong>Langkah 2 — Hitung kolom $\\nabla^2 y_i = \\frac{\\nabla y_i - \\nabla y_1}{x_i - x_1}$ ($x_1 = 1, \\nabla y_1 = 1$):</strong></p>
             <ul class="step-list">
-              <li>$\\nabla^2 y_2 = \\frac{10 - 1}{4 - 1} = 3$, $\\nabla^2 y_3 = \\frac{5 - 1}{-1 - 1} = -2$, $\\nabla^2 y_4 = \\frac{5 - 1}{3 - 1} = 2$, $\\nabla^2 y_5 = \\frac{26 - 1}{-4 - 1} = -5$</li>
+              <li>$\\nabla^2 y_2 = \\frac{10 - 1}{4 - 1} = 3$</li>
+              <li>$\\nabla^2 y_3 = \\frac{5 - 1}{-1 - 1} = -2$</li>
+              <li>$\\nabla^2 y_4 = \\frac{5 - 1}{3 - 1} = 2$</li>
+              <li>$\\nabla^2 y_5 = \\frac{26 - 1}{-4 - 1} = -5$</li>
             </ul>
             <p><strong>Langkah 3 — Hitung kolom $\\nabla^3 y_i = \\frac{\\nabla^2 y_i - \\nabla^2 y_2}{x_i - x_2}$ ($x_2 = 4, \\nabla^2 y_2 = 3$):</strong></p>
             <ul class="step-list">
-              <li>$\\nabla^3 y_3 = \\frac{-2 - 3}{-1 - 4} = 1$, $\\nabla^3 y_4 = \\frac{2 - 3}{3 - 4} = 1$, $\\nabla^3 y_5 = \\frac{-5 - 3}{-4 - 4} = 1$</li>
+              <li>$\\nabla^3 y_3 = \\frac{-2 - 3}{-1 - 4} = 1$</li>
+              <li>$\\nabla^3 y_4 = \\frac{2 - 3}{3 - 4} = 1$</li>
+              <li>$\\nabla^3 y_5 = \\frac{-5 - 3}{-4 - 4} = 1$</li>
             </ul>
             <p><strong>Langkah 4 — Kolom $\\nabla^4 y_i$ dan $\\nabla^5 y_i$:</strong> semua selisih $1 - 1 = 0$!</p>
             <div class="table-wrap">
@@ -290,7 +295,12 @@ print("y(1.5) =", round(float(cs(1.5)), 4))`
             \\end{aligned}$$
             <p><strong>Langkah 3 — Selesaikan matriks tridiagonal tahap demi tahap:</strong></p>
             $$\\left[\\begin{array}{ccc|c} 4 & 1 & 0 & -12 \\\\ 1 & 4 & 1 & 12 \\\\ 0 & 1 & 4 & -12 \\end{array}\\right] \\xrightarrow{R_2 \\leftarrow R_2 - \\frac{1}{4}R_1} \\left[\\begin{array}{ccc|c} 4 & 1 & 0 & -12 \\\\ 0 & 15/4 & 1 & 15 \\\\ 0 & 1 & 4 & -12 \\end{array}\\right] \\xrightarrow{R_3 \\leftarrow R_3 - \\frac{4}{15}R_2} \\left[\\begin{array}{ccc|c} 4 & 1 & 0 & -12 \\\\ 0 & 15/4 & 1 & 15 \\\\ 0 & 0 & 56/15 & -16 \\end{array}\\right]$$
-            <p>Back substitution: $k_3 = \\frac{-16}{56/15} = -\\frac{30}{7}$, $k_2 = \\frac{15 - (-30/7)}{15/4} = \\frac{36}{7}$, $k_1 = \\frac{-12 - 36/7}{4} = -\\frac{30}{7}$.</p>
+            <p><strong>Back substitution:</strong></p>
+            $$\\begin{aligned}
+            k_3 &= \\frac{-16}{56/15} = -\\frac{30}{7} \\\\[4pt]
+            k_2 &= \\frac{15 - (-30/7)}{15/4} = \\frac{36}{7} \\\\[4pt]
+            k_1 &= \\frac{-12 - 36/7}{4} = -\\frac{30}{7}
+            \\end{aligned}$$
             <p><strong>Langkah 4 — Evaluasi pada $x = 1.5$ (segmen $[x_0, x_1] = [1, 2]$):</strong></p>
             $$y(1.5) = 0 + \\frac{1}{6}\\left(-\\frac{30}{7}\\right)[(1.5-1)^3 - (1.5-1)] - [0 - 1(1.5-1)] = -\\frac{5}{7}(-0.375) + 0.5 = \\mathbf{0.7679}$$
           `
@@ -444,9 +454,13 @@ def linreg(x, y):
                 </tbody>
               </table>
             </div>
-            <p><strong>Langkah 2 — Parameter $b, A, a$:</strong><br/>
-            $b = \\frac{16.716}{31.153} = \\mathbf{0.5366}$, $A = 3.872 - 4.733(0.5366) = 1.3323$, $a = e^{1.3323} = \\mathbf{3.790}$.<br/>
-            Model akhir: <strong>$f(x) = 3.790 e^{0.5366x}$</strong>.</p>
+            <p><strong>Langkah 2 — Parameter $b, A, a$:</strong></p>
+            $$\\begin{aligned}
+            b &= \\frac{16.716}{31.153} = \\mathbf{0.5366} \\\\[4pt]
+            A &= 3.872 - 4.733(0.5366) = 1.3323 \\\\[4pt]
+            a &= e^{1.3323} = \\mathbf{3.790}
+            \\end{aligned}$$
+            <p>Model akhir: <strong>$f(x) = 3.790 e^{0.5366x}$</strong>.</p>
             <p><strong>Langkah 3 — Standar deviasi pada data asli:</strong><br/>
             $S = \\sum[y_i - f(x_i)]^2 = 0.29^2 + (-0.92)^2 + 0.83^2 + (-1.69)^2 + 1.00^2 + 3.48^2 = 17.59$.<br/>
             $\\sigma = \\sqrt{\\frac{17.59}{6 - 2}} = \\mathbf{2.10}$.</p>

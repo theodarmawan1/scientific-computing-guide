@@ -34,10 +34,20 @@ window.CHAPTERS.push({
           source: "Slide",
           problem: "Diketahui $y' + 4y = x^2$, $y(0) = 1$. Hitung $y(0.1)$ dengan Taylor orde 4 ($h = 0.1$), estimasi error, dan bandingkan dengan solusi eksak $0.670623$.",
           solution: `
-            <p><strong>Langkah 1 — Turunan berulang:</strong><br/>
-            $y' = -4y + x^2$, $y'' = 16y - 4x^2 + 2x$, $y''' = -64y + 16x^2 - 8x + 2$, $y^{(4)} = 256y - 64x^2 + 32x - 8$.</p>
-            <p><strong>Langkah 2 — Evaluasi di $x=0, y=1$:</strong><br/>
-            $y'(0)=-4, y''(0)=16, y'''(0)=-62, y^{(4)}(0)=248$.</p>
+            <p><strong>Langkah 1 — Turunan berulang:</strong></p>
+            $$\\begin{aligned}
+            y' &= -4y + x^2 \\\\
+            y'' &= 16y - 4x^2 + 2x \\\\
+            y''' &= -64y + 16x^2 - 8x + 2 \\\\
+            y^{(4)} &= 256y - 64x^2 + 32x - 8
+            \\end{aligned}$$
+            <p><strong>Langkah 2 — Evaluasi di $x=0, y=1$:</strong></p>
+            $$\\begin{aligned}
+            y'(0) &= -4 \\\\
+            y''(0) &= 16 \\\\
+            y'''(0) &= -62 \\\\
+            y^{(4)}(0) &= 248
+            \\end{aligned}$$
             <p><strong>Langkah 3 — Substitusi Taylor orde 4 ($h=0.1$):</strong></p>
             $$y(0.1) = 1 - 0.4 + 0.08 - 0.010333 + 0.001033 = \\mathbf{0.670700}$$
             <p><strong>Langkah 4 — Error:</strong> $y^{(4)}(0.1) = 166.259 \\implies E \\approx \\frac{0.1^4}{120}(166.259 - 248) = -6.8\\times 10^{-5}$ (error aktual $= -7.7\\times 10^{-5}$).</p>
@@ -65,7 +75,12 @@ window.CHAPTERS.push({
           source: "Tambahan",
           problem: "Hitung $y(0.2)$ untuk $y' = x + y$, $y(0) = 1$ dengan metode Deret Taylor orde 3 dalam 1 langkah ($h = 0.2$).",
           solution: `
-            <p><strong>1. Turunan:</strong> $y' = x + y \\implies y'(0) = 1$; $y'' = 1 + y' \\implies y''(0) = 2$; $y''' = y'' \\implies y'''(0) = 2$.</p>
+            <p><strong>1. Turunan dan evaluasi di $x = 0$:</strong></p>
+            $$\\begin{aligned}
+            y' &= x + y \\implies y'(0) = 1 \\\\
+            y'' &= 1 + y' \\implies y''(0) = 2 \\\\
+            y''' &= y'' \\implies y'''(0) = 2
+            \\end{aligned}$$
             <p><strong>2. Evaluasi:</strong> $y(0.2) = 1 + 1(0.2) + \\frac{2}{2!}(0.2)^2 + \\frac{2}{3!}(0.2)^3 = 1 + 0.2 + 0.04 + 0.002667 = \\mathbf{1.242667}$ (eksak $2e^{0.2}-1.2 = 1.242806$).</p>
           `
         }
@@ -130,7 +145,12 @@ for _ in range(5):
           source: "Slide",
           problem: "Integralkan $y' = \\sin y$, $y(0) = 1$ dari $x=0$ ke $0.5$ dengan $h=0.1$ memakai RK2 (Modified Euler).",
           solution: `
-            <p>$K_0 = 0.1\\sin y$, $K_1 = 0.1\\sin(y + 0.5K_0)$, $y_{\\text{baru}} = y + K_1$:</p>
+            <p><strong>Rumus operasional (Modified Euler):</strong></p>
+            $$\\begin{aligned}
+            K_0 &= 0.1\\sin y \\\\
+            K_1 &= 0.1\\sin(y + 0.5K_0) \\\\
+            y_{\\text{baru}} &= y + K_1
+            \\end{aligned}$$
             <div class="table-wrap">
               <table class="notion-table">
                 <thead><tr><th>$x$</th><th>$y$</th><th>$K_0$</th><th>$K_1$</th></tr></thead>
@@ -183,7 +203,12 @@ for _ in range(5):
           source: "Slide",
           problem: "Hitung $y(0.1)$ dari $y' + 4y = x^2$, $y(0)=1$ dalam 1 langkah ($h=0.1$) dengan RK2 (Modified Euler).",
           solution: `
-            <p>$K_0 = 0.1(0 - 4) = -0.4$; $K_1 = 0.1(0.05^2 - 4(0.8)) = -0.31975 \\implies y(0.1) = \\mathbf{0.68025}$.</p>
+            <p><strong>Perhitungan:</strong></p>
+            $$\\begin{aligned}
+            K_0 &= 0.1(0 - 4) = -0.4 \\\\
+            K_1 &= 0.1(0.05^2 - 4(0.8)) = -0.31975 \\\\
+            y(0.1) &= 1 + (-0.31975) = \\mathbf{0.68025}
+            \\end{aligned}$$
           `
         }
       ]
@@ -242,12 +267,22 @@ for _ in range(5):
           source: "Tambahan",
           problem: "Hitung $y(0.2)$ untuk $y' = x + y$, $y(0)=1$ dengan 2 langkah RK4 ($h = 0.1$).",
           solution: `
-            <p><strong>Langkah 1 ($x=0 \\to 0.1, y=1$):</strong><br/>
-            $K_0 = 0.1(0+1) = 0.100000$, $K_1 = 0.1(0.05+1.05) = 0.110000$, $K_2 = 0.1(0.05+1.055) = 0.110500$, $K_3 = 0.1(0.1+1.1105) = 0.121050$.<br/>
-            $y(0.1) = 1 + \\frac{1}{6}(0.1 + 0.22 + 0.221 + 0.12105) = 1.110342$.</p>
-            <p><strong>Langkah 2 ($x=0.1 \\to 0.2, y=1.110342$):</strong><br/>
-            $K_0 = 0.121034$, $K_1 = 0.132086$, $K_2 = 0.132638$, $K_3 = 0.144298$.<br/>
-            $y(0.2) = 1.110342 + 0.132463 = \\mathbf{1.242805}$ (eksak $1.242806$ — akurat 6 angka!).</p>
+            <p><strong>Langkah 1 ($x=0 \\to 0.1,\\; y=1$):</strong></p>
+            $$\\begin{aligned}
+            K_0 &= 0.1(0 + 1) = 0.100000 \\\\
+            K_1 &= 0.1(0.05 + 1.05) = 0.110000 \\\\
+            K_2 &= 0.1(0.05 + 1.055) = 0.110500 \\\\
+            K_3 &= 0.1(0.1 + 1.1105) = 0.121050 \\\\
+            y(0.1) &= 1 + \\frac{1}{6}(0.1 + 0.22 + 0.221 + 0.12105) = 1.110342
+            \\end{aligned}$$
+            <p><strong>Langkah 2 ($x=0.1 \\to 0.2,\\; y=1.110342$):</strong></p>
+            $$\\begin{aligned}
+            K_0 &= 0.121034 \\\\
+            K_1 &= 0.132086 \\\\
+            K_2 &= 0.132638 \\\\
+            K_3 &= 0.144298 \\\\
+            y(0.2) &= 1.110342 + 0.132463 = \\mathbf{1.242805} \\quad (\\text{eksak } 1.242806)
+            \\end{aligned}$$
           `
         },
         {
@@ -274,7 +309,13 @@ for _ in range(5):
           source: "Slide",
           problem: "Hitung $y(0.1)$ dari $y' + 4y = x^2$, $y(0)=1$ dalam 1 langkah ($h=0.1$) dengan RK4.",
           solution: `
-            <p>$K_0 = -0.40000$, $K_1 = -0.31975$, $K_2 = -0.33580$, $K_3 = -0.26468 \\implies y(0.1) = 1 - 0.329297 = \\mathbf{0.670703}$ (eksak $0.670623$).</p>
+            $$\\begin{aligned}
+            K_0 &= -0.40000 \\\\
+            K_1 &= -0.31975 \\\\
+            K_2 &= -0.33580 \\\\
+            K_3 &= -0.26468 \\\\
+            y(0.1) &= 1 - 0.329297 = \\mathbf{0.670703} \\quad (\\text{eksak } 0.670623)
+            \\end{aligned}$$
           `
         }
       ]

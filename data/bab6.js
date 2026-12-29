@@ -246,12 +246,18 @@ print(f"f'(2) = {a1 + 2*a2*2:.4f}, f''(2) = {2*a2:.4f}")`
           source: "Slide",
           problem: "Dari $x = [1.5, 1.9, 2.1, 2.4, 2.6, 3.1]$, $f(x) = [1.0628, 1.3961, 1.5432, 1.7349, 1.8423, 2.0397]$, hitung $f'(2)$ dan $f''(2)$ memakai 3 titik terdekat.",
           solution: `
-            <p><strong>Langkah 1 — Pilih 3 titik terdekat ($1.9, 2.1, 2.4$) &amp; hitung komponen Normal Equations:</strong><br/>
-            $\\sum x = 6.4$, $\\sum x^2 = 13.78$, $\\sum x^3 = 29.944$, $\\sum x^4 = 65.6578$; $\\sum y = 4.6742$, $\\sum xy = 10.0571$, $\\sum x^2 y = 21.8385$.</p>
+            <p><strong>Langkah 1 — Pilih 3 titik terdekat ($1.9, 2.1, 2.4$) &amp; hitung komponen Normal Equations:</strong></p>
+            $$\\begin{aligned}
+            \\sum x &= 6.4, & \\sum x^2 &= 13.78, & \\sum x^3 &= 29.944, & \\sum x^4 &= 65.6578 \\\\
+            \\sum y &= 4.6742, & \\sum xy &= 10.0571, & \\sum x^2 y &= 21.8385
+            \\end{aligned}$$
             $$\\begin{bmatrix} 3 & 6.4 & 13.78 \\\\ 6.4 & 13.78 & 29.944 \\\\ 13.78 & 29.944 & 65.6578 \\end{bmatrix} \\begin{bmatrix} a_0 \\\\ a_1 \\\\ a_2 \\end{bmatrix} = \\begin{bmatrix} 4.6742 \\\\ 10.0571 \\\\ 21.8385 \\end{bmatrix}$$
             <p><strong>Langkah 2 — Solusi sistem linear:</strong> $[a_0, a_1, a_2]^T = [-0.7714,\\; 1.5075,\\; -0.1930]^T$.</p>
-            <p><strong>Langkah 3 — Turunkan &amp; evaluasi di $x = 2$:</strong><br/>
-            $f'(2) \\approx 1.5075 + 2(-0.1930)(2) = \\mathbf{0.7355}$, $f''(2) \\approx 2(-0.1930) = \\mathbf{-0.3860}$.</p>
+            <p><strong>Langkah 3 — Turunkan &amp; evaluasi di $x = 2$:</strong></p>
+            $$\\begin{aligned}
+            f'(2) &\\approx 1.5075 + 2(-0.1930)(2) = \\mathbf{0.7355} \\\\
+            f''(2) &\\approx 2(-0.1930) = \\mathbf{-0.3860}
+            \\end{aligned}$$
           `
         },
         {
@@ -262,10 +268,22 @@ print(f"f'(2) = {a1 + 2*a2*2:.4f}, f''(2) = {2*a2:.4f}")`
           source: "Tambahan",
           problem: "Dari titik $(0, 2), (1, 5), (3, 23)$, hitung $f'(2)$ dan $f''(2)$ dengan polinomial kuadratik $P_2(x) = a_0 + a_1 x + a_2 x^2$.",
           solution: `
-            <p><strong>Langkah 1 — Substitusi 3 titik:</strong><br/>
-            $x=0: a_0 = 2$; $x=1: 2 + a_1 + a_2 = 5 \\implies a_1 + a_2 = 3$; $x=3: 2 + 3a_1 + 9a_2 = 23 \\implies a_1 + 3a_2 = 7$.</p>
-            <p><strong>Langkah 2 — Eliminasi:</strong> $(a_1 + 3a_2) - (a_1 + a_2) = 7 - 3 \\implies 2a_2 = 4 \\implies a_2 = 2$, $a_1 = 1$.</p>
-            <p><strong>Langkah 3 — Evaluasi turunan:</strong> $P'_2(x) = 1 + 4x \\implies f'(2) \\approx \\mathbf{9}$; $P''_2(x) = \\mathbf{4}$.</p>
+            <p><strong>Langkah 1 — Substitusi 3 titik:</strong></p>
+            $$\\begin{aligned}
+            x = 0: &\\quad a_0 = 2 \\\\
+            x = 1: &\\quad 2 + a_1 + a_2 = 5 \\implies a_1 + a_2 = 3 \\\\
+            x = 3: &\\quad 2 + 3a_1 + 9a_2 = 23 \\implies a_1 + 3a_2 = 7
+            \\end{aligned}$$
+            <p><strong>Langkah 2 — Eliminasi:</strong></p>
+            $$\\begin{aligned}
+            (a_1 + 3a_2) - (a_1 + a_2) &= 7 - 3 \\implies 2a_2 = 4 \\implies a_2 = 2 \\\\
+            a_1 &= 3 - 2 = 1
+            \\end{aligned}$$
+            <p><strong>Langkah 3 — Evaluasi turunan:</strong></p>
+            $$\\begin{aligned}
+            P'_2(x) &= 1 + 4x \\implies f'(2) \\approx \\mathbf{9} \\\\
+            P''_2(x) &= \\mathbf{4}
+            \\end{aligned}$$
           `
         },
         {
