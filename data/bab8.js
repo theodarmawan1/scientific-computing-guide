@@ -1,7 +1,7 @@
 window.CHAPTERS.push({
   number: 8,
   title: "Ordinary Differential Equations: Initial Value Problem",
-  summary: "Transformasi ODE orde-n menjadi sistem orde-1, IVP vs BVP, Metode Deret Taylor untuk ODE, Metode Euler (RK1), Runge-Kutta Orde 2 (Modified Euler, Heun, Ralston), Runge-Kutta Orde 4 (RK4), serta analisis Akurasi & Instabilitas Numerik.",
+  summary: "Transformasi ODE orde-n menjadi sistem orde-1, IVP vs BVP, Taylor Series Method, Euler (RK1), Runge-Kutta Orde 2 (Modified Euler, Heun, Ralston), Runge-Kutta Orde 4 (RK4), serta Akurasi & Instabilitas Numerik (Pendulum).",
   subbabs: [
     {
       id: "8-1",
@@ -15,33 +15,12 @@ window.CHAPTERS.push({
       ],
       sections: [
         {
-          title: "Transformasi ODE Orde-n, IVP & BVP",
+          title: "IVP vs BVP & Rumus Taylor Series Method",
           content: `
-            <p>Sebuah <strong>Ordinary Differential Equation (ODE) orde-$n$</strong>:</p>
+            <p>ODE orde-$n$ $y^{(n)} = f(x, y, y', \\dots, y^{(n-1)})$ selalu bisa diubah menjadi $n$ ODE orde-1 ($y'_0=y_1, \\dots, y'_{n-1}=f$). Jika semua syarat awal diketahui di satu nilai $x=a$, disebut <strong>IVP</strong>; jika di nilai $x$ berbeda, disebut <strong>BVP</strong>.</p>
             <div class="formula-card">
-              $$y^{(n)} = f(x, y, y', \\dots, y^{(n-1)})$$
-            </div>
-            <p>selalu dapat diubah menjadi sistem yang terdiri dari <strong>$n$ persamaan ODE orde-1</strong> dengan mendefinisikan $y_0 = y, y_1 = y', y_2 = y'', \\dots$:</p>
-            $$y'_0 = y_1, \\quad y'_1 = y_2, \\quad y'_2 = y_3, \\quad \\dots, \\quad y'_{n-1} = f(x, y_0, y_1, \\dots, y_{n-1})$$
-            <div class="quote-block">
-              <strong>Initial Value Problem (IVP):</strong> jika seluruh kondisi tambahan (<em>initial conditions</em>) diberikan pada <strong>satu nilai $x$ yang sama</strong>: $y_0(a) = \\alpha_0,\\; y_1(a) = \\alpha_1,\\; \\dots,\\; y_{n-1}(a) = \\alpha_{n-1}$.<br/>
-              <strong>Boundary Value Problem (BVP):</strong> jika kondisi-kondisi $y_i$ diberikan pada <strong>nilai $x$ yang berbeda</strong>.
-            </div>
-          `
-        },
-        {
-          title: "Taylor Series Method & Estimasi Truncation Error",
-          content: `
-            <p>Metode Deret Taylor untuk ODE melangkah maju dari $x$ ke $x+h$ menggunakan deret Taylor terpotong orde-$m$:</p>
-            <div class="formula-card">
-              <div class="formula-card-title">Rumus Taylor Series Method (Orde m)</div>
-              $$\\mathbf{y}(x+h) \\approx \\mathbf{y}(x) + \\mathbf{y}'(x)h + \\frac{1}{2!}\\mathbf{y}''(x)h^2 + \\frac{1}{3!}\\mathbf{y}'''(x)h^3 + \\cdots + \\frac{1}{m!}\\mathbf{y}^{(m)}(x)h^m$$
-            </div>
-            <p><strong>Truncation Error</strong> akibat membuang suku setelah $h^m$ adalah:</p>
-            $$\\mathbf{E} = \\frac{1}{(m+1)!}\\mathbf{y}^{(m+1)}(\\xi)h^{m+1}, \\qquad x < \\xi < x + h$$
-            <p>Karena $\\mathbf{y}^{(m+1)}(\\xi)$ biasanya tidak diketahui, kita gunakan hampiran <em>finite difference</em> $\\mathbf{y}^{(m+1)}(\\xi) \\approx \\frac{\\mathbf{y}^{(m)}(x+h) - \\mathbf{y}^{(m)}(x)}{h}$ sehingga diperoleh rumus praktis untuk memantau error di tiap langkah:</p>
-            <div class="formula-card">
-              $$\\mathbf{E} \\approx \\frac{h^m}{(m+1)!} \\left[ \\mathbf{y}^{(m)}(x+h) - \\mathbf{y}^{(m)}(x) \\right]$$
+              $$\\mathbf{y}(x+h) \\approx \\mathbf{y}(x) + \\mathbf{y}'(x)h + \\frac{1}{2!}\\mathbf{y}''(x)h^2 + \\cdots + \\frac{1}{m!}\\mathbf{y}^{(m)}(x)h^m$$
+              $$\\mathbf{E} \\approx \\frac{h^m}{(m+1)!}\\left[\\mathbf{y}^{(m)}(x+h) - \\mathbf{y}^{(m)}(x)\\right]$$
             </div>
           `
         }
@@ -53,23 +32,41 @@ window.CHAPTERS.push({
           scope: ["Taylor Series Method", "Error Estimation"],
           skill: "Medium",
           source: "Slide",
-          problem: "Diketahui $y' + 4y = x^2$ dengan $y(0) = 1$. Tentukan $y(0.1)$ dengan <em>fourth-order Taylor series method</em> dalam 1 langkah ($h = 0.1$). Hitung estimasi error-nya lalu bandingkan dengan solusi analitik $y = \\frac{31}{32}e^{-4x} + \\frac{1}{4}x^2 - \\frac{1}{8}x + \\frac{1}{32}$.",
+          problem: "Diketahui $y' + 4y = x^2$, $y(0) = 1$. Hitung $y(0.1)$ dengan Taylor orde 4 ($h = 0.1$), estimasi error, dan bandingkan dengan solusi eksak $0.670623$.",
           solution: `
-            <p><strong>Langkah 1 — Cari turunan sampai orde 4 dengan menurunkan ODE berulang kali:</strong></p>
-            $$\\begin{aligned}
-            y' &= -4y + x^2 \\\\
-            y'' &= -4y' + 2x = -4(-4y + x^2) + 2x = 16y - 4x^2 + 2x \\\\
-            y''' &= 16y' - 8x + 2 = -64y + 16x^2 - 8x + 2 \\\\
-            y^{(4)} &= -64y' + 32x - 8 = 256y - 64x^2 + 32x - 8
-            \\end{aligned}$$
-            <p><strong>Langkah 2 — Evaluasi di $x = 0$ (dengan $y(0) = 1$):</strong><br/>
-            $y'(0) = -4$, $y''(0) = 16$, $y'''(0) = -62$, $y^{(4)}(0) = 248$.</p>
-            <p><strong>Langkah 3 — Substitusi ke Deret Taylor orde 4 dengan $h = 0.1$:</strong> <em>(catatan: di slide tertulis typo y(0.2), seharusnya y(0.1))</em></p>
-            $$y(0.1) = 1 + (-4)(0.1) + \\frac{1}{2!}(16)(0.1)^2 + \\frac{1}{3!}(-62)(0.1)^3 + \\frac{1}{4!}(248)(0.1)^4 = \\mathbf{0.670700}$$
-            <p><strong>Langkah 4 — Estimasi error vs Error aktual:</strong><br/>
-            Hitung $y^{(4)}(0.1) = 256(0.670700) - 64(0.01) + 32(0.1) - 8 = 166.259$.<br/>
-            Estimasi error: $E \\approx \\frac{(0.1)^4}{5!}[166.259 - 248] = -6.8 \\times 10^{-5}$.<br/>
-            Solusi analitik: $y(0.1) = 0.670623 \\implies$ Error aktual $= 0.670623 - 0.670700 = -7.7 \\times 10^{-5}$ (sangat cocok!).</p>
+            <p><strong>Langkah 1 — Turunan berulang:</strong><br/>
+            $y' = -4y + x^2$, $y'' = 16y - 4x^2 + 2x$, $y''' = -64y + 16x^2 - 8x + 2$, $y^{(4)} = 256y - 64x^2 + 32x - 8$.</p>
+            <p><strong>Langkah 2 — Evaluasi di $x=0, y=1$:</strong><br/>
+            $y'(0)=-4, y''(0)=16, y'''(0)=-62, y^{(4)}(0)=248$.</p>
+            <p><strong>Langkah 3 — Substitusi Taylor orde 4 ($h=0.1$):</strong></p>
+            $$y(0.1) = 1 - 0.4 + 0.08 - 0.010333 + 0.001033 = \\mathbf{0.670700}$$
+            <p><strong>Langkah 4 — Error:</strong> $y^{(4)}(0.1) = 166.259 \\implies E \\approx \\frac{0.1^4}{120}(166.259 - 248) = -6.8\\times 10^{-5}$ (error aktual $= -7.7\\times 10^{-5}$).</p>
+          `
+        },
+        {
+          no: "Contoh 2",
+          title: "Mengubah ODE Orde-2 Menjadi Sistem 2 ODE Orde-1",
+          scope: ["ODE Transformation", "IVP"],
+          skill: "Super Easy",
+          source: "Tambahan",
+          problem: "Ubahlah ODE orde-2 $y'' + 3y' + 2y = \\sin(x)$ dengan $y(0) = 1, y'(0) = 0$ menjadi sistem ODE orde-1.",
+          solution: `
+            <p><strong>Langkah 1 — Definisikan variabel state:</strong> $y_0 = y$ dan $y_1 = y'$.</p>
+            <p><strong>Langkah 2 — Tulis turunannya:</strong></p>
+            $$\\begin{aligned} y'_0 &= y_1, & y_0(0) &= 1 \\\\ y'_1 &= \\sin(x) - 3y_1 - 2y_0, & y_1(0) &= 0 \\end{aligned}$$
+            <p>Karena kedua syarat diketahui pada titik yang sama ($x = 0$), ini adalah <strong>Initial Value Problem (IVP)</strong>.</p>
+          `
+        },
+        {
+          no: "Contoh 3",
+          title: "Taylor Series Orde 3 untuk y' = x + y, y(0) = 1",
+          scope: ["Taylor Series Method"],
+          skill: "Easy",
+          source: "Tambahan",
+          problem: "Hitung $y(0.2)$ untuk $y' = x + y$, $y(0) = 1$ dengan metode Deret Taylor orde 3 dalam 1 langkah ($h = 0.2$).",
+          solution: `
+            <p><strong>1. Turunan:</strong> $y' = x + y \\implies y'(0) = 1$; $y'' = 1 + y' \\implies y''(0) = 2$; $y''' = y'' \\implies y'''(0) = 2$.</p>
+            <p><strong>2. Evaluasi:</strong> $y(0.2) = 1 + 1(0.2) + \\frac{2}{2!}(0.2)^2 + \\frac{2}{3!}(0.2)^3 = 1 + 0.2 + 0.04 + 0.002667 = \\mathbf{1.242667}$ (eksak $2e^{0.2}-1.2 = 1.242806$).</p>
           `
         }
       ],
@@ -78,16 +75,10 @@ window.CHAPTERS.push({
           title: "Latihan 1 (Exercise Slide 17 No. 1) — Taylor Orde 2 dalam 2 Langkah",
           skill: "Medium",
           source: "Slide",
-          problem: "Diketahui $y' + 4y = x^2$, $y(0) = 1$. Hitung $y(0.1)$ menggunakan <strong>2 langkah</strong> metode Deret Taylor <strong>orde 2</strong> (jadi $h = 0.05$).",
+          problem: "Untuk $y' + 4y = x^2$, $y(0) = 1$, hitung $y(0.1)$ dengan 2 langkah Taylor orde 2 ($h = 0.05$).",
           solution: `
-            <p>Rumus turunan: $y' = -4y + x^2$, $y'' = 16y - 4x^2 + 2x$.</p>
-            <p><strong>Langkah 1 ($x=0 \\to 0.05$, $y=1$):</strong><br/>
-            $y'(0) = -4$, $y''(0) = 16$.<br/>
-            $y(0.05) = 1 + (-4)(0.05) + \\frac{1}{2}(16)(0.05)^2 = 1 - 0.2 + 0.02 = 0.8200$.</p>
-            <p><strong>Langkah 2 ($x=0.05 \\to 0.10$, $y=0.8200$):</strong><br/>
-            $y'(0.05) = -4(0.82) + 0.0025 = -3.2775$.<br/>
-            $y''(0.05) = 16(0.82) - 4(0.0025) + 2(0.05) = 13.2100$.<br/>
-            $y(0.10) = 0.8200 + (-3.2775)(0.05) + \\frac{1}{2}(13.2100)(0.05)^2 = 0.8200 - 0.163875 + 0.0165125 = \\mathbf{0.672638}$.</p>
+            <p>Langkah 1 ($0 \\to 0.05$): $y(0.05) = 1 - 4(0.05) + \\frac{16}{2}(0.05)^2 = 0.8200$.<br/>
+            Langkah 2 ($0.05 \\to 0.10$): $y'(0.05)=-3.2775, y''(0.05)=13.2100 \\implies y(0.10) = 0.82 - 0.163875 + 0.016513 = \\mathbf{0.672638}$.</p>
           `
         }
       ]
@@ -99,63 +90,35 @@ window.CHAPTERS.push({
       conceptMap: [
         "Euler's Method (RK1)",
         "Penurunan RK2 (c₀, c₁, p, q)",
-        "Modified Euler, Heun & Ralston",
+        "Modified Euler, Heun, Ralston",
         "Langkah K₀, K₁ → y(x+h)"
       ],
       sections: [
         {
-          title: "Euler's Method (First-Order Runge-Kutta)",
+          title: "Euler (RK1) & Tiga Varian Populer RK2",
           content: `
-            <p>Kelemahan metode Taylor adalah kita harus mencari turunan $y'', y''', y^{(4)}$ secara manual yang sering sangat rumit. <strong>Metode Runge-Kutta</strong> menghilangkan kebutuhan menurunkan persamaan diferensial berkali-kali!</p>
-            <p>Bentuk paling sederhana adalah Deret Taylor orde-1, yang disebut <strong>Euler's Method (RK1)</strong>:</p>
             <div class="formula-card">
-              $$\\mathbf{y}(x+h) = \\mathbf{y}(x) + \\mathbf{y}'(x)h = \\mathbf{y}(x) + \\mathbf{F}(x, \\mathbf{y})h$$
+              $$\\text{Euler (RK1): } \\mathbf{y}(x+h) = \\mathbf{y}(x) + h\\mathbf{F}(x, \\mathbf{y})$$
+              $$\\text{RK2 (Modified Euler): } \\mathbf{K}_0 = h\\mathbf{F}(x,\\mathbf{y}), \\quad \\mathbf{K}_1 = h\\mathbf{F}\\left(x+\\frac{h}{2},\\; \\mathbf{y}+\\frac{\\mathbf{K}_0}{2}\\right), \\quad \\mathbf{y}(x+h) = \\mathbf{y}(x) + \\mathbf{K}_1$$
             </div>
-            <p>Secara geometris, karena perubahan eksak adalah $y(x+h) - y(x) = \\int_x^{x+h} f(x,y)\\,dx$, rumus Euler menghampiri luas kurva tersebut dengan <strong>satu persegi panjang</strong> setinggi $f(x, y)$ dan selebar $h$.</p>
-          `
-        },
-        {
-          title: "Second-Order Runge-Kutta (RK2) — Penurunan & 3 Varian Populer",
-          content: `
-            <p>Kita asumsikan bentuk rumus RK2 dengan 4 parameter $(c_0, c_1, p, q)$:</p>
-            $$\\mathbf{y}(x+h) = \\mathbf{y}(x) + c_0 \\mathbf{F}(x, \\mathbf{y})h + c_1 \\mathbf{F}[x + ph,\\; \\mathbf{y} + qh\\mathbf{F}(x, \\mathbf{y})]h$$
-            <p>Dengan mengekspansi suku terakhir memakai Deret Taylor multivariabel lalu mencocokkannya dengan Deret Taylor orde-2 ($\\mathbf{y}(x+h) = \\mathbf{y}(x) + \\mathbf{F}h + \\frac{1}{2}\\mathbf{F}'h^2 + O(h^3)$), diperoleh <strong>3 persamaan untuk 4 parameter</strong>:</p>
-            <div class="formula-card">
-              $$c_0 + c_1 = 1, \\qquad c_1 p = \\frac{1}{2}, \\qquad c_1 q = \\frac{1}{2}$$
-            </div>
-            <p>Karena ada 1 derajat kebebasan, kita bisa memilih satu nilai parameter. Tiga pilihan paling terkenal (Slide 11):</p>
             <div class="table-wrap">
               <table class="notion-table">
-                <thead><tr><th>Metode</th><th>$c_0$</th><th>$c_1$</th><th>$p$</th><th>$q$</th></tr></thead>
+                <thead><tr><th>Varian RK2 ($c_0+c_1=1, c_1p=c_1q=\\frac{1}{2}$)</th><th>$c_0$</th><th>$c_1$</th><th>$p$</th><th>$q$</th></tr></thead>
                 <tbody>
-                  <tr><td><strong>Modified Euler's Method</strong></td><td>$0$</td><td>$1$</td><td>$1/2$</td><td>$1/2$</td></tr>
+                  <tr><td><strong>Modified Euler</strong></td><td>$0$</td><td>$1$</td><td>$1/2$</td><td>$1/2$</td></tr>
                   <tr><td><strong>Heun's Method</strong></td><td>$1/2$</td><td>$1/2$</td><td>$1$</td><td>$1$</td></tr>
                   <tr><td><strong>Ralston's Method</strong></td><td>$1/3$</td><td>$2/3$</td><td>$3/4$</td><td>$3/4$</td></tr>
                 </tbody>
               </table>
             </div>
-            <p><strong>Urutan perhitungan Modified Euler (RK2 standar di slide):</strong></p>
-            <div class="formula-card">
-              $$\\begin{aligned}
-              \\mathbf{K}_0 &= h \\mathbf{F}(x, \\mathbf{y}) \\\\
-              \\mathbf{K}_1 &= h \\mathbf{F}\\left(x + \\frac{h}{2},\\; \\mathbf{y} + \\frac{1}{2}\\mathbf{K}_0\\right) \\\\
-              \\mathbf{y}(x+h) &= \\mathbf{y}(x) + \\mathbf{K}_1
-              \\end{aligned}$$
-            </div>
           `,
           python: `import numpy as np
-
-def rk2_modified_euler(F, x0, y0, h, steps):
-    x, y = x0, y0
-    print(f"x={x:.1f}, y={y:.4f}")
-    for _ in range(steps):
-        K0 = h * F(x, y)
-        K1 = h * F(x + 0.5*h, y + 0.5*K0)
-        y = y + K1
-        x = x + h
-        print(f"x={x:.1f}, y={y:.4f} (K0={K0:.4f}, K1={K1:.4f})")
-
-rk2_modified_euler(lambda x, y: np.sin(y), 0.0, 1.0, 0.1, 5)`
+x, y, h = 0.0, 1.0, 0.1
+for _ in range(5):
+    K0 = h * np.sin(y)
+    K1 = h * np.sin(y + 0.5*K0)
+    y += K1; x += h
+    print(f"x={x:.1f}, y={y:.4f}")`
         }
       ],
       examples: [
@@ -165,14 +128,9 @@ rk2_modified_euler(lambda x, y: np.sin(y), 0.0, 1.0, 0.1, 5)`
           scope: ["RK2", "Modified Euler"],
           skill: "Easy",
           source: "Slide",
-          problem: "Gunakan metode Runge-Kutta orde-2 (Modified Euler) untuk mengintegralkan $y' = \\sin y$, $y(0) = 1$ dari $x = 0$ sampai $0.5$ dengan langkah $h = 0.1$ (4 angka di belakang koma).",
+          problem: "Integralkan $y' = \\sin y$, $y(0) = 1$ dari $x=0$ ke $0.5$ dengan $h=0.1$ memakai RK2 (Modified Euler).",
           solution: `
-            <p>Di sini $F(x, y) = \\sin y$ dan $h = 0.1$, sehingga $K_0 = 0.1\\sin y$, $K_1 = 0.1\\sin(y + \\frac{1}{2}K_0)$, dan $y(x+0.1) = y(x) + K_1$.</p>
-            <p><strong>Langkah 1 ($x=0 \\to 0.1$):</strong><br/>
-            $K_0 = 0.1\\sin(1.0000) = 0.0841$, $K_1 = 0.1\\sin(1.0000 + 0.0841/2) = 0.0863 \\implies y(0.1) = 1.0 + 0.0863 = 1.0863$.</p>
-            <p><strong>Langkah 2 ($x=0.1 \\to 0.2$):</strong><br/>
-            $K_0 = 0.1\\sin(1.0863) = 0.0885$, $K_1 = 0.1\\sin(1.0863 + 0.0885/2) = 0.0905 \\implies y(0.2) = 1.0863 + 0.0905 = 1.1768$.</p>
-            <p><strong>Tabel lengkap hingga $x = 0.5$:</strong></p>
+            <p>$K_0 = 0.1\\sin y$, $K_1 = 0.1\\sin(y + 0.5K_0)$, $y_{\\text{baru}} = y + K_1$:</p>
             <div class="table-wrap">
               <table class="notion-table">
                 <thead><tr><th>$x$</th><th>$y$</th><th>$K_0$</th><th>$K_1$</th></tr></thead>
@@ -186,7 +144,35 @@ rk2_modified_euler(lambda x, y: np.sin(y), 0.0, 1.0, 0.1, 5)`
                 </tbody>
               </table>
             </div>
-            <p>Verifikasi dengan solusi eksak $x(y) = \\ln(\\csc y - \\cot y) + 0.604582$: substitusi $y = 1.4664$ memberi $x = 0.5000$ tepat!</p>
+            <p>Verifikasi eksak $x(1.4664) = 0.5000$ tepat!</p>
+          `
+        },
+        {
+          no: "Contoh 2",
+          title: "Perbandingan Euler (RK1) vs Modified Euler vs Heun pada y' = y",
+          scope: ["Euler Method", "Modified Euler", "Heun's Method"],
+          skill: "Easy",
+          source: "Tambahan",
+          problem: "Untuk $y' = y$, $y(0) = 1$, hitung $y(0.2)$ dalam 1 langkah ($h = 0.2$) memakai Euler, Modified Euler, dan Heun, lalu bandingkan dengan $e^{0.2} = 1.22140$.",
+          solution: `
+            <ul class="step-list">
+              <li><strong>Euler (RK1):</strong> $y(0.2) = 1 + 0.2(1) = \\mathbf{1.20000}$ (error $= 0.0214$)</li>
+              <li><strong>Modified Euler:</strong> $K_0 = 0.2(1) = 0.2$, $K_1 = 0.2(1 + 0.1) = 0.22 \\implies y(0.2) = 1 + 0.22 = \\mathbf{1.22000}$ (error $= 0.0014$)</li>
+              <li><strong>Heun ($c_0=c_1=\\frac{1}{2}, p=q=1$):</strong> $K_0 = 0.2(1) = 0.2$, $K_1 = 0.2(1 + 0.2) = 0.24 \\implies y(0.2) = 1 + \\frac{1}{2}(0.2 + 0.24) = \\mathbf{1.22000}$ (15× lebih akurat dari Euler!)</li>
+            </ul>
+          `
+        },
+        {
+          no: "Contoh 3",
+          title: "RK2 Metode Ralston pada y' = x + y, y(0) = 1",
+          scope: ["Ralston's Method"],
+          skill: "Medium",
+          source: "Tambahan",
+          problem: "Gunakan Ralston's Method ($c_0=\\frac{1}{3}, c_1=\\frac{2}{3}, p=q=\\frac{3}{4}$) untuk menghitung $y(0.2)$ dari $y' = x + y$, $y(0)=1$, $h=0.2$.",
+          solution: `
+            <p>$K_0 = 0.2(0 + 1) = 0.20$.<br/>
+            $K_1 = 0.2\\cdot F(0 + \\frac{3}{4}(0.2),\\; 1 + \\frac{3}{4}(0.20)) = 0.2(0.15 + 1.15) = 0.26$.<br/>
+            $y(0.2) = 1 + \\frac{1}{3}(0.20) + \\frac{2}{3}(0.26) = 1 + 0.06667 + 0.17333 = \\mathbf{1.24000}$ (eksak $1.24281$).</p>
           `
         }
       ],
@@ -195,14 +181,9 @@ rk2_modified_euler(lambda x, y: np.sin(y), 0.0, 1.0, 0.1, 5)`
           title: "Latihan 1 (Exercise Slide 17 No. 2a) — RK2 untuk y' + 4y = x²",
           skill: "Easy",
           source: "Slide",
-          problem: "Selesaikan $y' + 4y = x^2$, $y(0) = 1$ untuk mencari $y(0.1)$ dalam 1 langkah ($h = 0.1$) menggunakan RK2 (Modified Euler).",
+          problem: "Hitung $y(0.1)$ dari $y' + 4y = x^2$, $y(0)=1$ dalam 1 langkah ($h=0.1$) dengan RK2 (Modified Euler).",
           solution: `
-            <p>Tulis $F(x, y) = x^2 - 4y$:</p>
-            $$\\begin{aligned}
-            K_0 &= 0.1 \\cdot F(0, 1) = 0.1(0 - 4) = -0.4 \\\\
-            K_1 &= 0.1 \\cdot F(0 + 0.05,\\; 1 + (-0.4)/2) = 0.1 \\cdot F(0.05,\\; 0.8) = 0.1(0.0025 - 3.2) = -0.31975 \\\\
-            y(0.1) &= 1 + (-0.31975) = \\mathbf{0.68025}
-            \\end{aligned}$$
+            <p>$K_0 = 0.1(0 - 4) = -0.4$; $K_1 = 0.1(0.05^2 - 4(0.8)) = -0.31975 \\implies y(0.1) = \\mathbf{0.68025}$.</p>
           `
         }
       ]
@@ -212,71 +193,27 @@ rk2_modified_euler(lambda x, y: np.sin(y), 0.0, 1.0, 0.1, 5)`
       code: "8.3",
       title: "Fourth-Order Runge-Kutta (RK4) & Numerical Instability",
       conceptMap: [
-        "Rumus Klasik RK4 (K₀..K₃)",
+        "RK4 (K₀, K₁, K₂, K₃)",
         "Accuracy O(hᵖ) vs Stability",
         "Explicit vs Implicit Euler",
         "Trapezoidal Method (Pendulum)"
       ],
       sections: [
         {
-          title: "Fourth-Order Runge-Kutta Method (RK4)",
+          title: "RK4 Klasik & Analisis Instabilitas (Persamaan Pendulum)",
           content: `
-            <p>Versi paling populer di seluruh komputasi ilmiah adalah <strong>RK4 klasik</strong> (error lokal $O(h^5)$, error global $O(h^4)$), yang menggunakan rata-rata terbobot dari 4 kemiringan ($K_0, K_1, K_2, K_3$):</p>
             <div class="formula-card">
-              <div class="formula-card-title">Urutan Operasi RK4 (Standar Emas ODE)</div>
-              $$\\begin{aligned}
-              \\mathbf{K}_0 &= h \\mathbf{F}(x, \\mathbf{y}) \\\\
-              \\mathbf{K}_1 &= h \\mathbf{F}\\left(x + \\frac{h}{2},\\; \\mathbf{y} + \\frac{\\mathbf{K}_0}{2}\\right) \\\\
-              \\mathbf{K}_2 &= h \\mathbf{F}\\left(x + \\frac{h}{2},\\; \\mathbf{y} + \\frac{\\mathbf{K}_1}{2}\\right) \\\\
-              \\mathbf{K}_3 &= h \\mathbf{F}(x + h,\\; \\mathbf{y} + \\mathbf{K}_2) \\\\
-              \\mathbf{y}(x+h) &= \\mathbf{y}(x) + \\frac{1}{6}(\\mathbf{K}_0 + 2\\mathbf{K}_1 + 2\\mathbf{K}_2 + \\mathbf{K}_3)
-              \\end{aligned}$$
+              $$\\mathbf{K}_0 = h\\mathbf{F}(x,\\mathbf{y}), \\quad \\mathbf{K}_1 = h\\mathbf{F}\\left(x+\\frac{h}{2}, \\mathbf{y}+\\frac{\\mathbf{K}_0}{2}\\right), \\quad \\mathbf{K}_2 = h\\mathbf{F}\\left(x+\\frac{h}{2}, \\mathbf{y}+\\frac{\\mathbf{K}_1}{2}\\right), \\quad \\mathbf{K}_3 = h\\mathbf{F}(x+h, \\mathbf{y}+\\mathbf{K}_2)$$
+              $$\\mathbf{y}(x+h) = \\mathbf{y}(x) + \\frac{1}{6}(\\mathbf{K}_0 + 2\\mathbf{K}_1 + 2\\mathbf{K}_2 + \\mathbf{K}_3)$$
             </div>
+            <p><strong>Akurasi vs Stabilitas (Slide 18–19):</strong> Pada persamaan pendulum ($\\sqrt{g/l}=4, S_0=[1,0]^T, h=0.1$, solusi eksak $\\cos(4t)$): <strong>Explicit Euler</strong> tidak stabil (meledak), <strong>Implicit Euler</strong> meluruh eksponensial (salah secara fisis), sedangkan <strong>Trapezoidal Method</strong> menjaga amplitudo gelombang dengan benar (hanya sedikit pergeseran fase).</p>
           `,
           python: `def rk4_step(F, x, y, h):
     K0 = h * F(x, y)
     K1 = h * F(x + 0.5*h, y + 0.5*K0)
     K2 = h * F(x + 0.5*h, y + 0.5*K1)
     K3 = h * F(x + h, y + K2)
-    return y + (K0 + 2*K1 + 2*K2 + K3) / 6.0
-
-# Contoh Slide 16: dy/dx = y - x^2, y(0) = 1, h = 0.1
-print("Slide 16 y(0.1) =", round(rk4_step(lambda x, y: y - x**2, 0.0, 1.0, 0.1), 6))`
-        },
-        {
-          title: "Numerical Error & Instability (Studi Kasus Persamaan Pendulum)",
-          content: `
-            <p>Ada dua isu fundamental dalam integrasi ODE (Slide 18):</p>
-            <ol class="step-list">
-              <li><strong>Accuracy (Akurasi):</strong> seberapa dekat skema numerik terhadap solusi eksak sebagai fungsi dari step size $h$, dinyatakan dengan $O(h^p)$.</li>
-              <li><strong>Stability (Stabilitas):</strong> kemampuan skema menjaga agar error <strong>tidak membesar (meledak)</strong> saat waktu berjalan maju. Skema yang stabil untuk sebagian nilai $h$ namun tidak stabil untuk $h$ lain tetap disebut <em>conditionally stable / unstable</em>.</li>
-            </ol>
-            <h3 class="sub-heading">Studi Kasus Pendulum (Slide 19)</h3>
-            <p>Persamaan pendulum linear dengan $\\omega = \\sqrt{g/l} = 4$, kondisi awal $S_0 = [\\theta(0), \\dot{\\theta}(0)]^T = [1, 0]^T$ pada $t \\in [0, 5]$ dengan $h = 0.1$. Solusi eksaknya adalah <strong>gelombang kosinus murni $\\theta(t) = \\cos(4t)$</strong>. Hasil perbandingan 3 skema:</p>
-            <ul class="step-list">
-              <li><strong>Explicit Euler:</strong> <strong>tidak stabil!</strong> Amplitudo osilasi terus membesar tak terkendali (meledak).</li>
-              <li><strong>Implicit Euler:</strong> stabil tetapi <strong>meluruh secara eksponensial menuju nol</strong> (salah secara fisis karena pendulum tanpa redaman tidak boleh berhenti).</li>
-              <li><strong>Trapezoidal Method:</strong> <strong>menangkap gelombang kosinus dengan sangat baik</strong> (amplitudo tetap terjaga!), hanya ada sedikit pergeseran fase (<em>phase shift</em>) seiring bertambahnya waktu.</li>
-            </ul>
-          `,
-          python: `import numpy as np
-
-# Simulasi Pendulum Slide 19: Explicit Euler, Implicit Euler, Trapezoidal
-h = 0.1
-w = 4.0
-t = np.arange(0, 5 + h, h)
-I = np.eye(2)
-M_exp = np.array([[1, h], [-w**2 * h, 1]])
-M_imp = np.linalg.inv(np.array([[1, -h], [w**2 * h, 1]]))
-M_trap = np.linalg.inv(I - 0.5*h*np.array([[0, 1], [-w**2, 0]])) @ (I + 0.5*h*np.array([[0, 1], [-w**2, 0]]))
-
-s_exp, s_imp, s_trap = np.array([1.0, 0.0]), np.array([1.0, 0.0]), np.array([1.0, 0.0])
-for _ in range(len(t) - 1):
-    s_exp = M_exp @ s_exp
-    s_imp = M_imp @ s_imp
-    s_trap = M_trap @ s_trap
-
-print(f"Pada t=5.0 | Eksak: {np.cos(w*5):.4f} | Explicit: {s_exp[0]:.2f} | Implicit: {s_imp[0]:.4f} | Trap: {s_trap[0]:.4f}")`
+    return y + (K0 + 2*K1 + 2*K2 + K3) / 6.0`
         }
       ],
       examples: [
@@ -286,17 +223,47 @@ print(f"Pada t=5.0 | Eksak: {np.cos(w*5):.4f} | Explicit: {s_exp[0]:.2f} | Impli
           scope: ["RK4"],
           skill: "Easy",
           source: "Slide",
-          problem: "Diberikan $\\frac{dy}{dx} = y - x^2$ dengan kondisi awal $y(0) = 1$ dan $\\Delta h = 0.1$. Hitung $y(0.1)$ menggunakan metode RK4.",
+          problem: "Diberikan $\\frac{dy}{dx} = y - x^2$, $y(0) = 1$, $\\Delta h = 0.1$. Hitung $y(0.1)$ dengan RK4.",
           solution: `
-            <p>Dengan $f(x, y) = y - x^2$, $x = 0$, $y = 1$, $\\Delta h = 0.1$:</p>
             $$\\begin{aligned}
-            k_1 &= 0.1 \\, f(0,\\; 1) = 0.1(1 - 0^2) = 0.1 \\\\
-            k_2 &= 0.1 \\, f(0.05,\\; 1 + 0.05) = 0.1(1.05 - 0.05^2) = 0.10475 \\\\
-            k_3 &= 0.1 \\, f(0.05,\\; 1 + 0.10475/2) = 0.1(1.052375 - 0.0025) = 0.104988 \\\\
-            k_4 &= 0.1 \\, f(0.1,\\; 1 + 0.104988) = 0.1(1.104988 - 0.01) = 0.109499
+            k_1 &= 0.1(1 - 0^2) = 0.100000 \\\\
+            k_2 &= 0.1(1.05 - 0.05^2) = 0.104750 \\\\
+            k_3 &= 0.1(1.052375 - 0.05^2) = 0.104988 \\\\
+            k_4 &= 0.1(1.104988 - 0.1^2) = 0.109499 \\\\
+            y(0.1) &= 1 + \\frac{1}{6}[0.1 + 2(0.10475) + 2(0.104988) + 0.109499] = \\mathbf{1.104829}
             \\end{aligned}$$
-            <p>Substitusi ke rumus akhir RK4:</p>
-            $$y(0.1) = 1 + \\frac{1}{6}\\left[0.1 + 2(0.10475) + 2(0.104988) + 0.109499\\right] = \\mathbf{1.104829}$$
+          `
+        },
+        {
+          no: "Contoh 2",
+          title: "RK4 Dua Langkah pada y' = x + y, y(0) = 1 (h = 0.1)",
+          scope: ["RK4"],
+          skill: "Medium",
+          source: "Tambahan",
+          problem: "Hitung $y(0.2)$ untuk $y' = x + y$, $y(0)=1$ dengan 2 langkah RK4 ($h = 0.1$).",
+          solution: `
+            <p><strong>Langkah 1 ($x=0 \\to 0.1, y=1$):</strong><br/>
+            $K_0 = 0.1(0+1) = 0.100000$, $K_1 = 0.1(0.05+1.05) = 0.110000$, $K_2 = 0.1(0.05+1.055) = 0.110500$, $K_3 = 0.1(0.1+1.1105) = 0.121050$.<br/>
+            $y(0.1) = 1 + \\frac{1}{6}(0.1 + 0.22 + 0.221 + 0.12105) = 1.110342$.</p>
+            <p><strong>Langkah 2 ($x=0.1 \\to 0.2, y=1.110342$):</strong><br/>
+            $K_0 = 0.121034$, $K_1 = 0.132086$, $K_2 = 0.132638$, $K_3 = 0.144298$.<br/>
+            $y(0.2) = 1.110342 + 0.132463 = \\mathbf{1.242805}$ (eksak $1.242806$ — akurat 6 angka!).</p>
+          `
+        },
+        {
+          no: "Contoh 3",
+          title: "Bukti Numerik Instabilitas Pendulum: Explicit vs Implicit vs Trapezoidal (Slide 19)",
+          scope: ["Stability", "Pendulum"],
+          skill: "Medium",
+          source: "Slide",
+          problem: "Untuk pendulum $S' = \\begin{bmatrix} 0 & 1 \\\\ -16 & 0 \\end{bmatrix} S$ dengan $S_0 = [1, 0]^T$ dan $h = 0.1$, hitung nilai energi/norma amplifikasi $|\\lambda|$ untuk Explicit Euler, Implicit Euler, dan Trapezoidal.",
+          solution: `
+            <p>Nilai eigen matriks sistem adalah $\\lambda = \\pm 4i$ (murni imajiner). Faktor amplifikasi amplitudo $|G|$ tiap langkah:</p>
+            <ul class="step-list">
+              <li><strong>Explicit Euler:</strong> $|1 + h\\lambda| = |1 + 0.4i| = \\sqrt{1 + 0.16} = \\mathbf{1.077 > 1}$ $\\implies$ amplitudo membesar $7.7\\%$ setiap langkah (<strong>meledak!</strong>).</li>
+              <li><strong>Implicit Euler:</strong> $|(1 - h\\lambda)^{-1}| = \\frac{1}{\\sqrt{1 + 0.16}} = \\mathbf{0.928 < 1}$ $\\implies$ amplitudo menyusut $7.2\\%$ setiap langkah (<strong>meluruh ke 0!</strong>).</li>
+              <li><strong>Trapezoidal:</strong> $\\left|\\frac{1 + 0.5h\\lambda}{1 - 0.5h\\lambda}\\right| = \\left|\\frac{1 + 0.2i}{1 - 0.2i}\\right| = \\mathbf{1.0000}$ $\\implies$ amplitudo <strong>terjaga konstan sempurna!</strong></li>
+            </ul>
           `
         }
       ],
@@ -305,17 +272,9 @@ print(f"Pada t=5.0 | Eksak: {np.cos(w*5):.4f} | Explicit: {s_exp[0]:.2f} | Impli
           title: "Latihan 1 (Exercise Slide 17 No. 2b) — RK4 untuk y' + 4y = x²",
           skill: "Medium",
           source: "Slide",
-          problem: "Selesaikan $y' + 4y = x^2$, $y(0) = 1$ untuk mencari $y(0.1)$ dalam 1 langkah ($h = 0.1$) menggunakan <strong>RK4</strong>, lalu bandingkan dengan solusi eksak $0.670623$.",
+          problem: "Hitung $y(0.1)$ dari $y' + 4y = x^2$, $y(0)=1$ dalam 1 langkah ($h=0.1$) dengan RK4.",
           solution: `
-            <p>Dengan $F(x, y) = x^2 - 4y$, $x=0$, $y=1$, $h=0.1$:</p>
-            $$\\begin{aligned}
-            K_0 &= 0.1(0 - 4(1)) = -0.400000 \\\\
-            K_1 &= 0.1(0.05^2 - 4(1 - 0.2)) = 0.1(0.0025 - 3.2) = -0.319750 \\\\
-            K_2 &= 0.1(0.05^2 - 4(1 - 0.159875)) = 0.1(0.0025 - 3.3605) = -0.335800 \\\\
-            K_3 &= 0.1(0.1^2 - 4(1 - 0.335800)) = 0.1(0.01 - 2.6568) = -0.264680
-            \\end{aligned}$$
-            $$y(0.1) = 1 + \\frac{1}{6}[-0.400000 + 2(-0.319750) + 2(-0.335800) - 0.264680] = 1 - 0.329297 = \\mathbf{0.670703}$$
-            <p>Error terhadap solusi eksak $0.670623$ hanya $0.00008$ — seakurat Taylor orde-4 <strong>tanpa perlu mencari turunan $y'', y''', y^{(4)}$ sama sekali</strong>!</p>
+            <p>$K_0 = -0.40000$, $K_1 = -0.31975$, $K_2 = -0.33580$, $K_3 = -0.26468 \\implies y(0.1) = 1 - 0.329297 = \\mathbf{0.670703}$ (eksak $0.670623$).</p>
           `
         }
       ]
