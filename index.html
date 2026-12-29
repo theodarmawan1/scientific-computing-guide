@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Scientific Computing — Semua Bab (MATH6183)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Sticky Minimal Notion Top Bar -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <button id="btn-sidebar-toggle" class="icon-btn" title="Daftar Bab" aria-label="Buka Daftar Bab">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M2 4h12M2 8h12M2 12h12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+      </button>
+      <nav id="breadcrumb" class="breadcrumb" aria-label="Breadcrumb"></nav>
+    </div>
+    <div class="topbar-right">
+      <button id="btn-search" class="topbar-btn" title="Cari materi atau rumus (Ctrl+K)">
+        <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><circle cx="7" cy="7" r="5" stroke="currentColor" stroke-width="1.5"/><path d="M11 11l3 3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        <span class="hide-sm">Cari</span>
+        <kbd class="kbd hide-sm">Ctrl K</kbd>
+      </button>
+      <button id="btn-theme" class="icon-btn" title="Ganti Mode Terang / Gelap" aria-label="Ganti tema">
+        <svg id="icon-sun" width="16" height="16" viewBox="0 0 16 16" fill="none" style="display:none"><circle cx="8" cy="8" r="3" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.5v1.5M8 13v1.5M1.5 8H3M13 8h1.5M3.4 3.4l1.1 1.1M11.5 11.5l1.1 1.1M12.6 3.4l-1.1 1.1M4.5 11.5l-1.1 1.1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        <svg id="icon-moon" width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M13.5 9.8A5.5 5.5 0 0 1 6.2 2.5a5.5 5.5 0 1 0 7.3 7.3Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Optional Slide-Over Navigation Drawer (hidden by default like Notion) -->
+  <div id="sidebar-backdrop" class="backdrop" hidden></div>
+  <aside id="sidebar" class="sidebar" aria-label="Navigasi Bab">
+    <div class="sidebar-header">
+      <span class="sidebar-title">MATH6183 • Daftar Isi</span>
+      <button id="btn-sidebar-close" class="icon-btn" aria-label="Tutup">✕</button>
+    </div>
+    <div id="sidebar-content" class="sidebar-content"></div>
+  </aside>
+
+  <!-- Main Single-Column Centered Content -->
+  <main id="app" class="page-container"></main>
+
+  <!-- Notion-style Side Peek Drawer for Contoh Soal -->
+  <div id="peek-backdrop" class="backdrop" hidden></div>
+  <aside id="peek-drawer" class="peek-drawer" aria-label="Detail Contoh Soal">
+    <div class="peek-header">
+      <div class="peek-header-left">
+        <button id="btn-peek-close" class="icon-btn" title="Tutup (Esc)">»</button>
+        <button id="btn-peek-expand" class="icon-btn" title="Perluas / Kecilkan">⤢</button>
+        <span id="peek-breadcrumb" class="peek-breadcrumb"></span>
+      </div>
+      <div class="peek-header-right">
+        <button id="btn-peek-prev" class="topbar-btn" title="Contoh sebelumnya">↑ Prev</button>
+        <button id="btn-peek-next" class="topbar-btn" title="Contoh berikutnya">↓ Next</button>
+      </div>
+    </div>
+    <div id="peek-body" class="peek-body"></div>
+  </aside>
+
+  <!-- Quick Search Modal (Ctrl+K) -->
+  <div id="search-modal" class="modal-overlay" hidden>
+    <div class="modal-box" role="dialog" aria-modal="true" aria-label="Pencarian Cepat">
+      <div class="modal-search-row">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="7" cy="7" r="5" stroke="currentColor" stroke-width="1.5"/><path d="M11 11l3 3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        <input id="search-input" type="text" placeholder="Cari bab, subbab, rumus, metode, atau contoh soal..." autocomplete="off" />
+        <button id="btn-search-close" class="icon-btn" aria-label="Tutup">Esc</button>
+      </div>
+      <div id="search-results" class="modal-results"></div>
+    </div>
+  </div>
+
+  <!-- Chapter Data Modules -->
+  <script>window.CHAPTERS = [];</script>
+  <script src="data/bab1.js"></script>
+  <script src="data/bab2.js"></script>
+  <script src="data/bab3.js"></script>
+  <script src="data/bab4.js"></script>
+  <script src="data/bab5.js"></script>
+  <script src="data/bab6.js"></script>
+  <script src="data/bab7.js"></script>
+  <script src="data/bab8.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
